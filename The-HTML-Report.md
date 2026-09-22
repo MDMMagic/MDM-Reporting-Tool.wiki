@@ -1,0 +1,55 @@
+# The HTML Report
+
+The report is a **single self-contained HTML file** — no external assets, no server, no internet required to open it. The logo is embedded, the CSS and JS are inline. You can email it, drop it in a ticket, or archive it, and it will still work years later.
+
+## Jamf Pro
+
+![Jamf Pro HTML report](images/16-report-jamf-html.png)
+
+## Microsoft Intune
+
+![Intune HTML report](images/17-report-intune-html.png)
+
+## Iru
+
+![Iru HTML report](images/18-report-iru-html.png)
+
+---
+
+## What it does
+
+| Feature | Detail |
+|---|---|
+| **Sticky sidebar** | Jump to any group; collapsible, and the collapsed state is remembered |
+| **Live filter** | Searches section names, item names, *and* table content — type a package name and only matching rows survive |
+| **Expand / Collapse All** | Every group opens or closes at once |
+| **Inventory panel** | At-a-glance counts in the sidebar (managed vs unmanaged Macs and devices; enrolled/MDM-enrolled counts on Intune) |
+| **Light / dark toggle** | Per-reader preference, saved in `localStorage` |
+| **Print stylesheet** | `Print` in the sidebar produces a clean paginated document |
+| **Header block** | Generation timestamp and the source instance, so a report is always self-identifying |
+
+Branding — logo, colour theme, title, footer — comes from [[Preferences]], with per-run overrides available in the **Customise Report** panel on the sections step.
+
+---
+
+## Other output formats
+
+Chosen on the **Options** step:
+
+| Format | File | Notes |
+|---|---|---|
+| **HTML Only** | `.html` | The default |
+| **HTML + PDF** | `.html` + `.pdf` | Paginated export of the report (`PDFExporter`) |
+| **HTML + DOCX** | `.html` + `.docx` | The report parsed into Office Open XML, written natively in Swift — no subprocess, no Word required (`DocxExporter`) |
+
+## Guidance document
+
+An optional extra (Jamf), toggled on the **Report Extras** step. `GuidanceDocxGenerator` produces a separate `.docx` structured as an audit report — cover page, table of contents, document overview, then one numbered chapter per subsection with **Findings / Impact / Details / Recommendations**.
+
+It's the write-up that goes with the data: the HTML report is what the environment *is*, the guidance document is what to *do* about it.
+
+![Report extras](images/08-report-extras.png)
+
+## Notifications
+
+If you supplied a Teams or Slack webhook on the **Options** step, `WebhookService` posts a summary card on completion — instance, version, section and API-call counts, and key metrics. Useful for a change-management channel, and the same webhooks are available per-agent in [[Automated Reports]].
