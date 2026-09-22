@@ -3,7 +3,6 @@
 ## Requirements
 
 - **macOS 15.0 or later**
-- **Xcode** (Swift 5) to build from source
 - A **licence key** — see [[Licensing]]
 - API credentials for whichever platform you're reporting on:
 
@@ -13,15 +12,34 @@
 | Microsoft Intune | An Entra app registration — see [[Connecting to Microsoft Intune]] |
 | Iru | Tenant subdomain and API token — see [[Connecting to Iru]] |
 
-## Building
+## Installing
+
+The app ships as an installer package — there's nothing to build.
+
+1. Download the latest `.pkg` from **[Releases](https://github.com/MDMMagic/MDM-Reporting-Tool/releases/latest)**.
+2. Double-click it and follow the installer.
+3. Launch **MDM Reporting Tool** from `/Applications`.
+4. Activate your licence on first launch — see [[Licensing]].
+
+The package is signed with a Developer ID certificate and notarised by Apple, so it installs without any Gatekeeper warnings.
+
+### Deploying with MDM
+
+It's an ordinary signed installer package, so it can be uploaded to Jamf Pro, Intune or anything else and deployed like any other package — or installed on the command line:
 
 ```bash
-git clone https://github.com/MDMMagic/MDMReportingTool-Internal.git
-cd MDMReportingTool-Internal
-open MDM_Reporting_Tool.xcodeproj
+sudo installer -pkg /path/to/MDMReportingTool.pkg -target /
 ```
 
-Run the `MDM_Reporting_Tool` scheme. Bundle identifier: `au.mdmmagic.MDMReportingTool`.
+Each machine still activates its own licence — see [[Licensing]].
+
+### Updating
+
+Download the newer package and run it over the top. The app is replaced in place; preferences, saved server profiles, scheduled agents and anything held in the Keychain are left alone.
+
+### Uninstalling
+
+Deactivate the licence first (**About → Manage License → Deactivate Licence**) so the key is released from the machine, then delete the app from `/Applications`. Preferences and the debug log stay in `~/Library/Application Support/com.mdmmagic.MDMReportingTool/`, and saved credentials stay in the Keychain until you remove them.
 
 ---
 

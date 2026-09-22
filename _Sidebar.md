@@ -21,6 +21,3 @@
 - [[Preferences]]
 - [[Troubleshooting]]
 - [[Licensing]]
-
-**Development**
-- [[Architecture]]

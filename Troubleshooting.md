@@ -49,4 +49,4 @@ Every API request body is written to a `debug/` folder beside the report. This i
 
 ## Reporting an issue
 
-Open an issue with the run's diagnostics log attached, and the `debug/` folder if the problem is a specific section. Redact instance URLs and any identifying data first — the raw API captures contain real inventory.
+Open an issue at [MDM-Reporting-Tool/issues](https://github.com/MDMMagic/MDM-Reporting-Tool/issues) with the run's diagnostics log attached, and the `debug/` folder if the problem is a specific section. Redact instance URLs and any identifying data first — the raw API captures contain real inventory.

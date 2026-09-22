@@ -9,8 +9,6 @@ Every section is opt-in. Sections are grouped by area, with **Select All** / **S
   <img src="images/14-iru-sections.png" alt="Iru sections" width="49%">
 </p>
 
-Sections map one-to-one onto files in `MDM_Reporting_Tool/Reporting/Sections/`, so adding one is self-contained — see [[Architecture]].
-
 ---
 
 ## Jamf Pro — 51 sections

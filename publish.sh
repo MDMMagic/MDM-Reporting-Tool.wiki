@@ -2,12 +2,12 @@
 # Publishes the contents of wiki/ to the GitHub wiki repo.
 #
 # The wiki repo only exists once the wiki has been initialised on GitHub:
-#   https://github.com/MDMMagic/MDMReportingTool-Internal/wiki  →  "Create the first page"  →  Save.
+#   https://github.com/MDMMagic/MDM-Reporting-Tool/wiki  →  "Create the first page"  →  Save.
 # After that, this script mirrors everything here (pages + images/) to it.
 
 set -euo pipefail
 
-WIKI_REMOTE="https://github.com/MDMMagic/MDMReportingTool-Internal.wiki.git"
+WIKI_REMOTE="https://github.com/MDMMagic/MDM-Reporting-Tool.wiki.git"
 SRC="$(cd "$(dirname "$0")" && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -15,7 +15,7 @@ trap 'rm -rf "$TMP"' EXIT
 if ! git clone "$WIKI_REMOTE" "$TMP/wiki" 2>/dev/null; then
   echo "Could not clone $WIKI_REMOTE"
   echo "Initialise the wiki first: create and save any page at"
-  echo "  https://github.com/MDMMagic/MDMReportingTool-Internal/wiki"
+  echo "  https://github.com/MDMMagic/MDM-Reporting-Tool/wiki"
   exit 1
 fi
 

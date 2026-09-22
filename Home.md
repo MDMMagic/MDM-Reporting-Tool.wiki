@@ -30,7 +30,7 @@ Rather than clicking through each MDM console to piece together a configuration 
 
 | Page | What's on it |
 |---|---|
-| **[[Getting Started]]** | Requirements, building, and a full walkthrough of the six-step workflow |
+| **[[Getting Started]]** | Requirements, installing the app, and a full walkthrough of the six-step workflow |
 | **[[Connecting to Jamf Pro]]** | Auth methods, saved servers, required privileges |
 | **[[Connecting to Microsoft Intune]]** | Entra app registration and Graph scopes |
 | **[[Connecting to Iru]]** | Tenant subdomain and API token |
@@ -42,4 +42,3 @@ Rather than clicking through each MDM console to piece together a configuration 
 | **[[Preferences]]** | Appearance, branding, save paths |
 | **[[Troubleshooting]]** | Diagnostics, debug mode, common failures |
 | **[[Licensing]]** | Activation and the Cloudflare worker |
-| **[[Architecture]]** | Project structure and how the pieces fit together |
