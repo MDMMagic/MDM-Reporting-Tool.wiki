@@ -57,6 +57,8 @@ The 19 checked privileges:
 
 Everything the tool needs is **read-only** — it never writes to your Jamf instance.
 
+Some sections also read objects outside these 19, for example **Read Mac Applications**, **Read Restricted Software**, **Read Dock Items** and **Read Network Segments** for the **Unused** sections in [[Report Sections]]. The preflight doesn't check these. If one is missing, the section that needs it shows no data.
+
 > A missing privilege doesn't stop the run. You can **Go Back** and fix the role, or **Proceed Anyway**, in which case sections that need the missing privileges show no data.
 
 ## Next

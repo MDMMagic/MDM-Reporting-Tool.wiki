@@ -13,7 +13,7 @@ Every section is opt-in, and all are selected by default. Sections are grouped b
 
 ---
 
-## Jamf Pro — 51 sections
+## Jamf Pro — 61 sections
 
 ### ⚙️ Settings (24)
 
@@ -60,21 +60,46 @@ It also includes **XProtect Definitions**, which compares each Mac's XProtect ve
 
 This section is separate from the optional [[Security Audit]], which reports on Jamf's Compliance Benchmarks.
 
-### 🔍 Analysis (9)
+### 🔍 Analysis (3)
 
-Derived sections — these cross-reference objects against each other rather than dumping inventory, which is where most of the clean-up value is.
+Derived sections that cross-reference objects against each other rather than listing inventory.
+
+| Section | Shows |
+|---|---|
+| Policy Relationships | What each policy actually touches: scripts, packages, and groups |
+| Policies with Event Triggers | Policies driven by login, network state, or startup triggers, in one place |
+| Jamf Connect & Protect Deployment | Jamf Connect and Jamf Protect deployment posture, matched from configuration profile names |
+
+### 🗑️ Unused (16)
+
+Clean-up findings: objects that aren't referenced by anything, have no scope, or can't match anything. This is where most of the clean-up value is. Every row links straight to the object in Jamf Pro.
 
 | Section | Finds |
 |---|---|
-| Unused Scripts | Scripts not referenced by any policy — listed with their last-modified date |
-| Unused Packages | Packages not referenced by any policy or prestage — listed with their size, so you can see what reclaiming them is worth |
-| Unused Computer Groups | Groups not used in any policy scope or exclusion, and not scoped to any configuration profile |
+| Unused Scripts | Scripts not referenced by any policy |
+| Unused Packages | Packages not referenced by any policy or prestage, listed with their size so you can see what reclaiming them is worth |
+| Unused Computer Groups | Groups not used in any policy or configuration profile scope or exclusion, and not used as a criterion by another smart group |
+| Unused Mobile Device Groups | Smart and static mobile device groups not used in any mobile app or mobile configuration profile scope or exclusion, and not used as a criterion by another smart group |
 | Unused Extension Attributes | Computer and mobile EAs whose names appear in no smart group or advanced search criteria |
-| Unscoped Configuration Profiles | Profiles with no scope — deployed to nothing |
 | Disabled or Unscoped Policies | Policies that can never run as configured |
-| Policies with Event Triggers | Policies driven by login, network state, or startup triggers, in one place |
-| Policy Relationships | What each policy actually touches — scripts, packages, and groups |
-| Jamf Connect & Protect Deployment | Jamf Connect and Jamf Protect deployment posture, matched from configuration profile names |
+| Unscoped Configuration Profiles | macOS profiles with no scope, so they deploy to nothing |
+| Unused Mobile Apps | Mobile device apps with no scope |
+| Unused Mobile Configuration Profiles | Mobile configuration profiles with no scope |
+| Mac Applications with No Scope | App Store apps assigned through Jamf (Mac Apps) with no scope |
+| Mac Restricted Software with No Scope | Restricted software entries that apply to nothing |
+| Mac Dock Items Not Linked | Dock items not referenced by any policy's Dock Items payload |
+| Empty Static Groups | Static computer and mobile device groups with no members. Anything scoped only to one of these reaches no devices, even though the group counts as "in use" |
+| Smart Groups with No Criteria | Computer and mobile smart groups with no criteria configured |
+| Advanced Searches with No Criteria | Computer and mobile advanced searches with no criteria configured |
+| Organizational Data Not Linked | Buildings, departments, categories and network segments that nothing references (see below) |
+
+**What counts as scoped.** A policy, profile or app targeted only by building, department, or LDAP user or user group still deploys, so it isn't flagged. Only objects with no targets at all are flagged.
+
+**Organizational Data Not Linked** treats an item as linked when:
+
+- **Buildings / departments:** a Mac is assigned to it, a network segment overrides to it, or any policy, profile, app or restricted software targets or excludes it. Mobile device assignments aren't checked, because Jamf Pro has no bulk API for them. A building or department used only by mobile devices can therefore show up here, so check it before you delete it.
+- **Categories:** a policy, configuration profile, Mac app, mobile app or mobile profile uses it. Categories used only by packages, scripts, printers or patch titles aren't checked, so they can show up here too.
+- **Network segments:** the segment overrides to a real building or department, or it's used as a scope limitation or exclusion.
 
 ---
 

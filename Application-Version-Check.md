@@ -38,19 +38,31 @@ Some apps have their own updater, and you can force updates with a configuration
 
 | App (matched by name) | Mechanism | Settings domain(s) |
 |---|---|---|
-| Google Chrome | Google Software Update (Keystone) | `com.google.chrome`, `com.google.keystone` |
+| Google Chrome | Google Software Update (Keystone) | `com.google.keystone` |
 | Word, Excel, PowerPoint, Outlook, OneNote, OneDrive, Teams, Microsoft 365 / Office | Microsoft AutoUpdate (MAU) | `com.microsoft.autoupdate2` |
+| Microsoft Edge | Chromium update policies | `com.microsoft.edge` |
 | Firefox | Firefox Enterprise Update Policy | `org.mozilla.firefox` |
+| Brave | Chromium update policies | `com.brave.browser` |
 | Zoom | Zoom Auto-Update Policy | `us.zoom.config` |
 | Slack | Slack Auto-Update Policy | `com.tinyspeck.slackmacgap` |
+| Citrix Workspace | Citrix Workspace Auto-Update Policy | `com.citrix.receiver.nomas` |
+| VLC | Sparkle update settings | `org.videolan.vlc` |
+| WhatsApp | Sparkle update settings | `net.whatsapp.whatsapp` |
 | Adobe / Creative Cloud / Photoshop / Illustrator / Acrobat | Adobe Creative Cloud Update Policy | `com.adobe.acc` |
 
-A match is reported at one of two confidence levels:
+Each domain is checked against [ProfileManifests](https://github.com/DigiDNA/ProfileManifests), the manifest set that Jamf's **Application & Custom Settings** payload editor uses, to make sure it controls the app's updates. For example, Chrome's general `com.google.chrome` domain isn't used, because it covers every Chrome setting (homepage, extensions, SSO and so on), not just updates.
 
-- **Payload Confirmed:** the profile's payload configures one of the domains above.
-- **Name Match Only:** only the profile's name suggests it's related. This is weaker evidence, so check the profile yourself.
+Each matching profile gets one of three results:
 
-Apps that aren't in this table show no enforcement result, because the check can't tell whether updates are enforced.
+| Result | Meaning |
+|---|---|
+| **Confirmed** | The profile's payload configures one of the domains above, and the profile's name mentions "update". |
+| **Name Match Only — Verify** | The profile is an **Application & Custom Settings** profile that configures a settings domain for the app, and its name mentions both the app and "update", but it doesn't use one of the domains above. Check the profile yourself. |
+| **Requires Review** | The profile matched, but its name doesn't mention "update", so it may configure something else for the app (an SSO extension, for example). Check the profile yourself. |
+
+Profiles that only mention the app in their name, such as a Login Items profile called "Login Item - Zoom", aren't counted.
+
+If a tracked app has no matching profile, the result is **Not Detected**. Apps that aren't in the table show **Not tracked**, because the check can't tell whether their updates are enforced.
 
 Enforcement detection needs **Read macOS Configuration Profiles**. If the account doesn't have it, the version check still runs without enforcement results.
 

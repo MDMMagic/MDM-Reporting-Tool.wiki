@@ -14,7 +14,7 @@ Rather than clicking through each MDM console to piece together a configuration 
 
 | | |
 |---|---|
-| **Three MDM platforms** | Jamf Pro (51 sections), Microsoft Intune via Graph (21 sections), Iru (15 sections) |
+| **Three MDM platforms** | Jamf Pro (61 sections), Microsoft Intune via Graph (21 sections), Iru (15 sections) |
 | **Branded HTML reports** | Interactive, filterable, collapsible, light/dark, printable — one self-contained file |
 | **Export formats** | HTML, HTML + PDF, HTML + DOCX |
 | **Guidance document** | Optional companion `.docx` with Findings / Impact / Details / Recommendations per section |

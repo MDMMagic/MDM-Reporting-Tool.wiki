@@ -13,7 +13,7 @@ There's no time-limited trial. Without a licence the app runs in a limited mode 
 |---|---|---|
 | Jamf Pro HTML reports | ✅ | ✅ |
 | Jamf Pro **Settings** sections (API integrations, roles, SMTP, SSO, LAPS and more) | ✅ | ✅ |
-| Jamf **Computers**, **Mobile Devices**, **Security** and **Analysis** sections | — | ✅ |
+| Jamf **Computers**, **Mobile Devices**, **Security**, **Analysis** and **Unused** sections | — | ✅ |
 | **Microsoft Intune** and **Iru** | — | ✅ |
 | Jamf **API Client** authentication (username/password works without a licence) | — | ✅ |
 | **PDF / DOCX** export | — | ✅ |
