@@ -3,7 +3,7 @@
 ## Requirements
 
 - **macOS 15.0 or later**
-- A **licence key** — see [[Licensing]]
+- A **licence key** for anything beyond Jamf Pro settings reports. Without one, the app runs in a limited mode; see [[Licensing]].
 - API credentials for whichever platform you're reporting on:
 
 | Platform | Needs |
@@ -45,11 +45,18 @@ Deactivate the licence first (**About → Manage License → Deactivate Licence*
 
 ## The workflow
 
-The whole app is one coordinator (`GlobalAppCoordinator` / `AppStep`) driving six steps. The progress bar across the top tracks where you are, and you can go back at any point.
+The whole app is one coordinator (`GlobalAppCoordinator` / `AppStep`). The progress bar across the top shows six stages: **MDM → Authenticate → Options → Sections → Generate → Done**. You can go back at any point.
+
+Jamf Pro runs have two more optional screens inside the Sections stage:
+
+| Platform | Screens |
+|---|---|
+| **Jamf Pro** | MDM → Authenticate → Options → Sections → Check Application Versions → Report Extras → Generate → Done |
+| **Microsoft Intune** / **Iru** | MDM → Authenticate → Options → Sections → Generate → Done |
 
 ### 1 · MDM
 
-Pick the platform to report on.
+Pick the platform to report on. Without a licence, only Jamf Pro can be selected.
 
 ![Choose your MDM](images/01-mdm-selection.png)
 
@@ -65,7 +72,7 @@ For Jamf, the tool also preflights the account's privileges before continuing �
 
 ### 3 · Options
 
-Choose the output format, optionally enable raw-API debug capture, and point the run at a Microsoft Teams and/or Slack webhook to be notified when the report is ready.
+Choose the output format, optionally turn on raw-API debug capture, and add a Microsoft Teams and/or Slack webhook to be notified when the report is ready. PDF/DOCX output and webhooks need a licence.
 
 ![Output and integrations](images/06-output-integrations.png)
 
@@ -85,12 +92,22 @@ Every section is opt-in, grouped by area, with select-all and per-group clear co
 
 See [[Report Sections]] for the full list per platform.
 
-For Jamf, a **Report Extras** step follows, offering two independent optional passes:
+Without a licence, only the Jamf **Settings** sections can be selected. The others show **Licensed Only**.
+
+#### Jamf only: Check Application Versions
+
+An optional step that compares the app versions installed across your managed Macs with the latest on Homebrew, and looks for configuration profiles that enforce updates. You can run the check here and see the results straight away, or leave it to run with the report. See [[Application Version Check]].
+
+#### Jamf only: Report Extras
+
+Two independent, optional add-ons:
 
 ![Report extras](images/08-report-extras.png)
 
-- **Guidance Document** — a separate `.docx` with editorial impact and recommendation notes for each report section
-- **Security Audit** — see [[Security Audit]]
+- **Guidance Document**: a separate `.docx` with impact and recommendation notes for each report section
+- **Security Audit**: see [[Security Audit]]
+
+Neither the version check nor the extras depends on the section checkboxes. You can select no sections and generate a report containing only these add-ons.
 
 ### 5 · Generate
 
@@ -102,7 +119,7 @@ A run can be cancelled at any point.
 
 ### 6 · Done
 
-The completion screen shows how many sections ran and how many API calls that took, lists every artefact produced, and links straight to them.
+The completion screen shows how many sections ran and how many API calls they took. It has buttons to open the report, PDF, DOCX and guidance document, to show the folder in Finder, and to open the debug folder if debug mode was on.
 
 ![Report complete](images/10-report-complete-jamf.png)
 
@@ -124,4 +141,4 @@ The same screen for Intune and Iru runs — the counts reflect how many sections
 | **Iru** | `~/Desktop/IruReport`, falling back to `~/Documents/IruReport` |
 | **Agents** | The agent's own save folder if set, else `~/Desktop/AgentReports/<Agent Name>` — see [[Automated Reports]] |
 
-Filenames are timestamped, e.g. `iru_report_20260922_183456.html`, so runs never overwrite each other — which is what makes [[Comparing Reports]] useful.
+Filenames are timestamped, e.g. `iru_report_20260922_183456.html`, so runs never overwrite each other. That's what makes [[Comparing Reports]] useful. If debug mode is on, a `debug-<timestamp>` folder is created next to the report.

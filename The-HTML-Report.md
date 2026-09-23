@@ -28,13 +28,15 @@ The report is a **single self-contained HTML file** — no external assets, no s
 | **Print stylesheet** | `Print` in the sidebar produces a clean paginated document |
 | **Header block** | Generation timestamp and the source instance, so a report is always self-identifying |
 
-Branding — logo, colour theme, title, footer — comes from [[Preferences]], with per-run overrides available in the **Customise Report** panel on the sections step.
+Branding (logo, colour theme, title, footer) comes from [[Preferences]]. You can override the logo, title and footer for a single run in the **Customise Report** panel on the sections step.
+
+For Jamf runs, the [[Security Audit]] and [[Application Version Check]] results are added as extra sections at the end of the report when those options are on.
 
 ---
 
 ## Other output formats
 
-Chosen on the **Options** step:
+Chosen on the **Options** step. PDF and DOCX need a licence.
 
 | Format | File | Notes |
 |---|---|---|
@@ -52,4 +54,4 @@ It's the write-up that goes with the data: the HTML report is what the environme
 
 ## Notifications
 
-If you supplied a Teams or Slack webhook on the **Options** step, `WebhookService` posts a summary card on completion — instance, version, section and API-call counts, and key metrics. Useful for a change-management channel, and the same webhooks are available per-agent in [[Automated Reports]].
+If you added a Teams or Slack webhook on the **Options** step, `WebhookService` posts a summary on completion: instance URL, Jamf Pro version, and counts of sections, API calls, policies, profiles and unused items. The report itself isn't sent. Useful for a change-management channel, and the same webhooks are available per-agent in [[Automated Reports]].

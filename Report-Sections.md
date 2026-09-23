@@ -1,6 +1,8 @@
 # Report Sections
 
-Every section is opt-in. Sections are grouped by area, with **Select All** / **Select None** across the lot and a **Clear** per group. The **Customise Report** panel overrides the report title and footer for this run only.
+Every section is opt-in, and all are selected by default. Sections are grouped by area, with **Select All** / **Select None** across the lot and a **Clear** per group. The **Customise Report** panel overrides the report logo, title and footer for this run only.
+
+> Without a licence, only the Jamf Pro **Settings** sections are available. See [[Licensing]].
 
 ![Select report sections](images/07-jamf-sections.png)
 
@@ -26,7 +28,7 @@ Every section is opt-in. Sections are grouped by area, with **Select All** / **S
 | Categories | Departments | Buildings |
 | Sites | Distribution Points | Network Segments |
 
-### 🖥 Computers (10)
+### 🖥️ Computers (10)
 
 | | | |
 |---|---|---|
@@ -45,7 +47,18 @@ Every section is opt-in. Sections are grouped by area, with **Select All** / **S
 
 ### 🔒 Security (1)
 
-- Security Compliance
+**Security Compliance** checks every managed Mac's security settings in inventory and shows how many pass, fail or aren't reported for each:
+
+| | | |
+|---|---|---|
+| FileVault Enabled | Gatekeeper Enforced | System Integrity Protection |
+| Firewall Enabled | Activation Lock Enabled | Recovery Lock Enabled |
+| Remote Desktop Disabled | Auto Login Disabled | Bootstrap Token Allowed |
+| Secure Boot (Full Security) | External Boot Disallowed | |
+
+It also includes **XProtect Definitions**, which compares each Mac's XProtect version with the three most recent versions in Apple's software update catalog. Apple releases XProtect updates gradually, so any of the three latest counts as up to date. If Apple's catalog can't be reached, the rest of the section still renders.
+
+This section is separate from the optional [[Security Audit]], which reports on Jamf's Compliance Benchmarks.
 
 ### 🔍 Analysis (9)
 
@@ -62,6 +75,18 @@ Derived sections — these cross-reference objects against each other rather tha
 | Policies with Event Triggers | Policies driven by login, network state, or startup triggers, in one place |
 | Policy Relationships | What each policy actually touches — scripts, packages, and groups |
 | Jamf Connect & Protect Deployment | Jamf Connect and Jamf Protect deployment posture, matched from configuration profile names |
+
+---
+
+### Optional Jamf add-ons
+
+These aren't section checkboxes. They're chosen on their own screens after the sections step and appear in the report as extra sections:
+
+| Add-on | See |
+|---|---|
+| Application Version Check | [[Application Version Check]] |
+| Security Audit | [[Security Audit]] |
+| Guidance Document (separate `.docx`) | [The HTML Report](The-HTML-Report#guidance-document) |
 
 ---
 

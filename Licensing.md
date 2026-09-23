@@ -1,33 +1,48 @@
 # Licensing
 
-The app is licence-gated — this edition has no trial period. Licence state is shown in the app chrome and in the About window.
+There's no time-limited trial. Without a licence the app runs in a limited mode that covers Jamf Pro settings reports only. A licence unlocks everything else. Licence status shows as a badge in the app header and in the About window.
 
 <p align="center">
   <img src="images/24-license.png" alt="Licence" width="450">
   <img src="images/25-about.png" alt="About" width="420">
 </p>
 
-## What a licence unlocks
+## What works without a licence
 
-- Generate HTML reports for Jamf Pro
-- Jamf Pro settings — API integrations, roles, SMTP, SSO, LAPS and more
-- All MDM platforms — Jamf Pro, Intune and Iru
-- All report sections — Computers, Mobile Devices and Analysis
-- PDF export and webhook notifications — Teams and Slack
-- Keychain credential saving
+| Feature | Unlicensed | Licensed |
+|---|---|---|
+| Jamf Pro HTML reports | ✅ | ✅ |
+| Jamf Pro **Settings** sections (API integrations, roles, SMTP, SSO, LAPS and more) | ✅ | ✅ |
+| Jamf **Computers**, **Mobile Devices**, **Security** and **Analysis** sections | — | ✅ |
+| **Microsoft Intune** and **Iru** | — | ✅ |
+| Jamf **API Client** authentication (username/password works without a licence) | — | ✅ |
+| **PDF / DOCX** export | — | ✅ |
+| **Teams / Slack** webhooks | — | ✅ |
+| **Save to Keychain** | — | ✅ |
+| **Automated reports** (agents) | — | ✅ |
+
+Locked options show a padlock and **Licensed Only**. Clicking one opens the licence window. Without a licence, the header badge reads **EXPIRED** and the MDM screen offers to enter a key.
 
 ## Activation
 
-**Manage License** in the About window opens the activation view. `LicenseService` activates and validates keys against a Cloudflare Worker; the active key is shown masked, and **Deactivate Licence** releases it from this machine.
+**Manage License** in the About window (or clicking the header badge) opens the activation view. Keys look like `MDMRT-…` (29 characters without dashes).
+
+- `LicenseService` sends the key and the Mac's hardware serial number to the licence worker.
+- The worker returns a signed (Ed25519) licence token tied to that Mac. The key and token are stored in the Keychain.
+- The app checks the token's signature, machine binding and expiry on launch, and renews it in the background before it runs out.
+
+The active key is shown masked. **Deactivate Licence** releases it from this Mac so it can be used on another.
+
+Each Mac activates its own licence. If you deploy the app with MDM, every machine still needs activating.
 
 ## The worker
 
 ```
 cloudflare-worker/
-├── worker.js        activation / validation endpoints
+├── worker.js        activation / validation / deactivation endpoints
 └── wrangler.toml    deployment config
 ```
 
-Deployed with `wrangler deploy`. The worker base URL is configured in `LicenseService`.
+Deployed with `wrangler deploy`. The worker base URL is set in `LicenseService`. What the worker stores is covered in the [[Security FAQ]].
 
-`LicenseService` · `LicenseActivationView`
+`LicenseService` (`LicenceManager`) · `LicenseActivationView`

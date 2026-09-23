@@ -8,9 +8,11 @@ An optional Jamf-only pass, toggled on the **Report Extras** step. It appears in
 
 The audit reads **this Jamf instance's own Compliance Benchmarks audit results** — it does not scan devices itself and it does not impose an opinion about which baseline you *should* be running.
 
-Which baseline(s) get audited is **auto-detected** from the Compliance Benchmarks Extension Attributes configured in the instance, not picked by hand. If the instance is configured for CIS Level 2, that's what's audited — the UI tells you what it found before the run starts:
+The baselines to audit are **detected automatically** from the Compliance Benchmarks Extension Attributes configured in the instance. You don't pick them by hand. When you turn on the audit, the app connects to Jamf and tells you what it found:
 
 > Detected baseline: CIS Level 2. This will be audited.
+
+If more than one baseline is configured, each one gets a checkbox (all ticked by default), so you can leave some out. If none are found, the app warns you that there's nothing to audit.
 
 Rules enforced by **both configuration profiles and scripts** are covered.
 
@@ -25,7 +27,7 @@ Rules enforced by **both configuration profiles and scripts** are covered.
 
 ## OS branch
 
-The **OS Branch** picker (Catalina → Tahoe) is *only* used to look up human-readable rule titles on GitHub. It does not affect which baselines are audited or how compliance is judged.
+The **OS Branch** picker (Catalina → Golden Gate) is *only* used to look up human-readable rule titles on GitHub. It does not affect which baselines are audited or how compliance is judged.
 
 GitHub is consulted for two things, both cosmetic:
 
@@ -38,6 +40,11 @@ If GitHub is unreachable the audit still runs; you just get rule IDs instead of 
 
 - **Only Jamf's Compliance Benchmarks feature is supported.** Legacy mSCP scan methods are not.
 - If no Compliance Benchmarks are configured in the instance, there is nothing to detect and nothing to audit.
+- Scheduled reports don't run the audit. See [[Automated Reports]].
+
+## Related
+
+The separate **Security Compliance** report section (under 🔒 Security on the sections step) shows device security settings across the fleet, such as FileVault, Gatekeeper, SIP and XProtect. It doesn't use Compliance Benchmarks. See [[Report Sections]].
 
 ## Implementation
 
@@ -49,4 +56,4 @@ If GitHub is unreachable the audit still runs; you just get rule IDs instead of 
 | `SecurityAuditRenderer` | Renders the section into the report |
 | `MSCPBaseline` / `SecurityAuditResult` | Baseline and result models |
 
-The audit can also be exported on its own, landing in the same folder as the main report (`ReportOutputLocator`).
+The audit appears as a **Security Audit** section in the main report. It isn't exported as a separate file.

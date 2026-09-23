@@ -12,6 +12,7 @@
 - [[Report Sections]]
 - [[The HTML Report]]
 - [[Security Audit]]
+- [[Application Version Check]]
 - [[Comparing Reports]]
 
 **Automation**
@@ -21,3 +22,6 @@
 - [[Preferences]]
 - [[Troubleshooting]]
 - [[Licensing]]
+
+**Security**
+- [[Security FAQ]]

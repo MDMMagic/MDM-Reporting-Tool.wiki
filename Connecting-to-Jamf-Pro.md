@@ -11,9 +11,11 @@ Accepts either a bare instance name (`your-instance`) or a full URL (`https://yo
 | Method | Credentials | Notes |
 |---|---|---|
 | **Username & Password** | Jamf Pro user account | Uses the Classic/Pro token exchange. Privileges are read from the matching account. |
-| **API Client** | Client ID + client secret | OAuth client credentials. Privileges are read from the API role attached to the client. |
+| **API Client** | Client ID + client secret | OAuth client credentials. Privileges are read from the API role attached to the client. **Needs a licence.** Recommended: a dedicated client with a read-only API role. |
 
-Tick **Save to Keychain** to store the credentials in the macOS Keychain (`GlobalKeychainService`) so they're prefilled next time.
+Tick **Save to Keychain** (needs a licence) to store the credentials in the macOS Keychain (`GlobalKeychainService`) so they're filled in next time. **Clear Saved** removes them.
+
+The Jamf session token is invalidated as soon as each task finishes and is never written to disk. See the [[Security FAQ]].
 
 **Check & Continue** authenticates first — a wrong URL, expired secret, or disabled account fails here, not halfway through a report.
 
@@ -55,9 +57,10 @@ The 19 checked privileges:
 
 Everything the tool needs is **read-only** — it never writes to your Jamf instance.
 
-> Missing a privilege doesn't hard-block the run: you can go back and fix the role, or continue and accept that the affected sections will come back empty or partial.
+> A missing privilege doesn't stop the run. You can **Go Back** and fix the role, or **Proceed Anyway**, in which case sections that need the missing privileges show no data.
 
 ## Next
 
 - [[Report Sections]] — what Jamf Pro can report on
-- [[Security Audit]] — the Jamf-only Compliance Benchmarks pass
+- [[Security Audit]]: the Jamf-only Compliance Benchmarks audit
+- [[Application Version Check]]: the Jamf-only installed-version check

@@ -6,7 +6,9 @@ Agents generate and deliver reports on a schedule.
   <img src="images/20-agents.png" alt="Automated reports" width="620">
 </p>
 
-> **Agents run while the app is open.** This is an in-app scheduler, not a launch daemon — if the app isn't running, scheduled runs don't fire.
+> **Agents run while the app is open.** This is an in-app scheduler, not a launch daemon. It checks for due agents every minute, and if the app isn't running, scheduled runs don't happen.
+
+> **Agents need a licence.** Without an active licence, a due agent fails with *"A valid licence is required to run automated reports."* See [[Licensing]].
 
 ---
 
@@ -23,7 +25,7 @@ Agents generate and deliver reports on a schedule.
 | **Name** | Also used for the default output folder name |
 | **MDM** | Jamf Pro, Microsoft Intune, or Iru |
 | **Output** | HTML Only, HTML + PDF, or HTML + DOCX |
-| **Debug Mode** | Saves raw API responses alongside the report — see [[Troubleshooting]] |
+| **Debug Mode** | Saves raw API responses in a `debug-<timestamp>` folder next to the report. See [[Troubleshooting]] |
 
 ### Credentials
 
@@ -43,7 +45,9 @@ This matters: an unattended run shouldn't depend on whatever happens to be typed
 
 ### Report Sections
 
-The same section picker as an interactive run — all sections are selected by default. See [[Report Sections]].
+The same section picker as an interactive run, with all sections selected by default. See [[Report Sections]].
+
+Agents produce the main report only. The Jamf-only extras (guidance document, [[Security Audit]], [[Application Version Check]]) aren't available in scheduled runs.
 
 ---
 
@@ -55,10 +59,12 @@ Each agent can deliver its output through any combination of:
 |---|---|
 | **Slack** | Webhook summary on completion |
 | **Microsoft Teams** | Webhook summary on completion |
-| **Email** | SMTP with host, port, username, from/to addresses and TLS; the report can be attached |
+| **Email** | SMTP with host, port (default 587), username, password, from address and comma-separated recipients. The report is attached unless you turn off **Attach report file** |
 | **HTTP upload** | `PUT` to any destination that accepts a file — a presigned S3 URL, WebDAV, or an internal endpoint — with an optional auth header (e.g. `Bearer <token>`) |
 
-SMTP passwords and upload auth headers are held in the Keychain, never in the agent's stored configuration.
+SMTP passwords and upload auth headers are stored in the Keychain, never in the agent's saved settings.
+
+Email is always sent over TLS (STARTTLS). There's no option to send without it, and if the server can't do TLS, the email isn't sent. The SMTP password is passed to `curl` in a temporary file only the current user can read (`0600`), never on the command line, and the file is deleted straight after sending. See the [[Security FAQ]].
 
 ## Output location
 
