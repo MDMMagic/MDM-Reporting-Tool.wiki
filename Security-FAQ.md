@@ -21,7 +21,7 @@ Answers to the questions security teams usually ask when approving MDM Reporting
 
 Yes. All connections to Jamf Pro, Microsoft Graph / Entra ID and Iru use Apple's standard networking stack (`URLSession`) with **App Transport Security (ATS)** enabled and no exceptions configured.
 
-- Only HTTPS is allowed; plain HTTP is blocked.
+- Only HTTPS is allowed; plain HTTP is blocked. A Jamf Pro URL entered with `http://` is changed to `https://` before anything is sent.
 - **TLS 1.2 is the minimum**, and **TLS 1.3 is used wherever the server supports it** (Jamf Cloud, Microsoft Graph and Iru all do).
 - Certificates are validated against the macOS system trust store. There is no certificate pinning and no option to bypass validation — an invalid certificate stops the connection.
 
@@ -141,7 +141,7 @@ There are two separate debug options, both **off by default**:
 
 | Option | Where | What it writes |
 |---|---|---|
-| **Debug mode** | Per report / per scheduled report | Raw API responses, saved in a `debug-<timestamp>` folder next to the report |
+| **Debug mode** | Per report / per scheduled report | Raw API responses, saved in a `debug-<timestamp>` folder in the app's Application Support folder (`MDM Reporting Tool/DebugLogs/`), never next to the report |
 | **Write a debug log file** | Preferences › Diagnostics | A text log of each run (`MDMTool_debug.txt`) in the app's Application Support folder |
 
 Neither option saves credentials or tokens, including the responses to sign-in requests. Raw API responses can include device and configuration details, so treat a debug folder like the report itself and delete it when you're finished troubleshooting.

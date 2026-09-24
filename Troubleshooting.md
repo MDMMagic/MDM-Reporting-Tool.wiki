@@ -30,7 +30,7 @@ Useful when a run fails or hangs and you need to know which step it got to.
 
 ![Output and integrations](images/06-output-integrations.png)
 
-Every API response is written to a `debug-<timestamp>` folder next to the report. The completion screen has a **Debug** button that opens it. Sign-in responses, credentials and tokens are never saved. This is the first thing to enable when a section renders oddly — it tells you whether the API returned something unexpected or the tool parsed it wrong.
+Every API response is written to a `debug-<timestamp>` folder in the app's Application Support folder (`MDM Reporting Tool/DebugLogs/`). It's kept away from the report folder so that zipping or sharing reports can't include raw inventory data by mistake. The completion screen has a **Debug** button that opens it. Sign-in responses, credentials and tokens are never saved. This is the first thing to enable when a section renders oddly — it tells you whether the API returned something unexpected or the tool parsed it wrong.
 
 ---
 
@@ -45,8 +45,9 @@ Every API response is written to a `debug-<timestamp>` folder next to the report
 | **Security audit shows rule IDs instead of titles** | GitHub was unreachable. The audit results are still valid. |
 | **XProtect shows "Could not determine the latest XProtect versions"** | Apple's software update catalog was unreachable. The other Security Compliance checks are still valid. |
 | **App version check says "Not found on Homebrew" / Unknown** | Homebrew doesn't have that app, or the name didn't match. Try the name as Homebrew lists it. See [[Application Version Check]]. |
-| **App version check matches the wrong app** | Names are matched loosely. Use a more specific name. |
-| **No update enforcement shown for an app** | The app isn't one the check knows about, or the account doesn't have **Read macOS Configuration Profiles**. |
+| **App version check matches the wrong app** | The name matched more than one app. Click **Check Versions** and choose the right one when asked, or use a more specific name. |
+| **"Some data could not be fetched" warning above Unused sections** | One or more Jamf lists failed to load (a network error or missing privilege). The warning names them. Results in the Unused group may be incomplete, so don't treat an empty table as clean. |
+| **"Couldn't fetch" warning in an Intune Analysis section** | A Graph list failed to load, usually a missing permission. The results shown are incomplete. |
 | **Intune, Iru, PDF/DOCX or webhooks are locked** | These need a licence. See [[Licensing]]. |
 | **Scheduled agent didn't run** | Agents only run while the app is open. See [[Automated Reports]]. |
 | **Agent failed: "A valid licence is required…"** | Agents need an active licence. See [[Licensing]]. |

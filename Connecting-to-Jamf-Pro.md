@@ -4,7 +4,7 @@
 
 ## Server URL
 
-Accepts either a bare instance name (`your-instance`) or a full URL (`https://your-instance.jamfcloud.com`).
+Accepts either a bare instance name (`your-instance`) or a full URL (`https://your-instance.jamfcloud.com`). A URL entered with `http://` is changed to `https://`, so credentials and tokens are never sent unencrypted.
 
 ## Authentication methods
 

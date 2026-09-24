@@ -23,6 +23,12 @@ You can paste the bare tenant name, the dashboard URL, or the full API host — 
 
 A leading `https://` or `http://` is stripped, and case doesn't matter.
 
+## Saved servers
+
+If you report on more than one tenant, save each as a server profile (display name and subdomain) and reconnect without retyping anything. Saved profiles appear as buttons under **Saved Servers** on the sign-in screen. Click one to fill in the form. The server button (**Manage saved servers**) opens the manager, where you can add, edit and delete profiles.
+
+Profiles are stored in `IruServerStore`, and each API token is kept in the Keychain.
+
 ## Connection test
 
 The tool verifies the token against a cheap authenticated endpoint before continuing. An HTTP 401/403 here means the token or the tenant subdomain is wrong — the error message tells you which to check.

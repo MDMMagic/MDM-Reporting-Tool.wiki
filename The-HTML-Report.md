@@ -28,7 +28,18 @@ The report is a **single self-contained HTML file** — no external assets, no s
 | **Print stylesheet** | `Print` in the sidebar produces a clean paginated document |
 | **Header block** | Generation timestamp and the source instance, so a report is always self-identifying |
 
-Branding (logo, colour theme, title, footer) comes from [[Preferences]]. You can override the logo, title and footer for a single run in the **Customise Report** panel on the sections step.
+## Branding
+
+Colour theme, title and footer come from [[Preferences]]. You can override the title and footer for a single run in the **Customise Report** panel on the sections step.
+
+The report has two separate logos:
+
+| Logo | Where it's set | Where it appears |
+|---|---|---|
+| **Sidebar logo** | **Report Logo** in [[Preferences]] (MDM Magic mark by default) | The sidebar, on every report |
+| **Customer logo** | **Customer Logo** in **Customise Report**, per run | Centred in the top banner. With none chosen, the banner shows just the title |
+
+Square logos are shown in a circle. Wide logos and wordmarks (more than 1.6 times as wide as they are tall) are shown uncropped in a rounded rectangle instead.
 
 For Jamf runs, the [[Security Audit]] and [[Application Version Check]] results are added as extra sections at the end of the report when those options are on.
 
@@ -46,7 +57,9 @@ Chosen on the **Options** step. PDF and DOCX need a licence.
 
 ## Guidance document
 
-An optional extra (Jamf), toggled on the **Report Extras** step. `GuidanceDocxGenerator` produces a separate `.docx` structured as an audit report — cover page, table of contents, document overview, then one numbered chapter per subsection with **Findings / Impact / Details / Recommendations**.
+> **Coming soon.** The option is shown on the **Report Extras** step but is greyed out and can't be turned on yet.
+
+An optional extra (Jamf), on the **Report Extras** step. `GuidanceDocxGenerator` produces a separate `.docx` structured as an audit report — cover page, table of contents, document overview, then one numbered chapter per subsection with **Findings / Impact / Details / Recommendations**.
 
 It's the write-up that goes with the data: the HTML report is what the environment *is*, the guidance document is what to *do* about it.
 

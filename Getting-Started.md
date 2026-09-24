@@ -62,7 +62,7 @@ Pick the platform to report on. Without a licence, only Jamf Pro can be selected
 
 ### 2 · Authenticate
 
-Enter credentials for the selected platform. Nothing continues until the connection has actually been tested, so a bad URL or an expired secret surfaces here rather than halfway through a run. Credentials can be saved to the macOS Keychain.
+Enter credentials for the selected platform. Nothing continues until the connection has actually been tested, so a bad URL or an expired secret surfaces here rather than halfway through a run. Credentials can be saved to the macOS Keychain, and every platform supports saved server profiles for quick reconnects.
 
 ![Jamf Pro authentication](images/02-jamf-auth.png)
 
@@ -86,28 +86,30 @@ This step is optional — **Skip** takes the defaults.
 
 ### 4 · Sections
 
-Every section is opt-in, grouped by area, with select-all and per-group clear controls. The **Customise Report** panel lets you override the report title and footer for this run only.
+Every section is opt-in, grouped by area, with select-all and per-group clear controls. The **Customise Report** panel lets you override the report title and footer for this run only, and add a customer logo to the report's top banner.
 
 ![Select report sections](images/07-jamf-sections.png)
 
 See [[Report Sections]] for the full list per platform.
 
+For Jamf, each part of the **Unused** group (Settings, Computers, Mobile Devices) can only be selected when at least one section from the matching main group is selected.
+
 Without a licence, only the Jamf **Settings** sections can be selected. The others show **Licensed Only**.
 
 #### Jamf only: Check Application Versions
 
-An optional step that compares the app versions installed across your managed Macs with the latest on Homebrew, and looks for configuration profiles that enforce updates. You can run the check here and see the results straight away, or leave it to run with the report. See [[Application Version Check]].
+An optional step that compares the app versions installed across your managed Macs with the latest on Homebrew, optionally only for Macs with a recent inventory update. You can run the check here and see the results straight away, or leave it to run with the report. See [[Application Version Check]].
 
 #### Jamf only: Report Extras
 
-Two independent, optional add-ons:
+Optional add-ons:
 
 ![Report extras](images/08-report-extras.png)
 
-- **Guidance Document**: a separate `.docx` with impact and recommendation notes for each report section
+- **Guidance Document**: *coming soon*. Shown on this screen but can't be turned on yet
 - **Security Audit**: see [[Security Audit]]
 
-Neither the version check nor the extras depends on the section checkboxes. You can select no sections and generate a report containing only these add-ons.
+Neither the version check nor the extras depends on the section checkboxes. You can select no sections and generate a report containing only the version check or the Security Audit.
 
 ### 5 · Generate
 
@@ -119,7 +121,7 @@ A run can be cancelled at any point.
 
 ### 6 · Done
 
-The completion screen shows how many sections ran and how many API calls they took. It has buttons to open the report, PDF, DOCX and guidance document, to show the folder in Finder, and to open the debug folder if debug mode was on.
+The completion screen shows how many sections ran and how many API calls they took. It has buttons to open the report, PDF and DOCX, to show the folder in Finder, and to open the debug folder if debug mode was on.
 
 ![Report complete](images/10-report-complete-jamf.png)
 
@@ -141,4 +143,4 @@ The same screen for Intune and Iru runs — the counts reflect how many sections
 | **Iru** | `~/Desktop/IruReport`, falling back to `~/Documents/IruReport` |
 | **Agents** | The agent's own save folder if set, else `~/Desktop/AgentReports/<Agent Name>` — see [[Automated Reports]] |
 
-Filenames are timestamped, e.g. `iru_report_20260922_183456.html`, so runs never overwrite each other. That's what makes [[Comparing Reports]] useful. If debug mode is on, a `debug-<timestamp>` folder is created next to the report.
+Filenames are timestamped, e.g. `iru_report_20260922_183456.html`, so runs never overwrite each other. That's what makes [[Comparing Reports]] useful. If debug mode is on, the raw API responses go in a `debug-<timestamp>` folder in the app's Application Support folder, not next to the report. See [[Troubleshooting]].

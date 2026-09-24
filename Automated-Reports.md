@@ -25,7 +25,7 @@ Agents generate and deliver reports on a schedule.
 | **Name** | Also used for the default output folder name |
 | **MDM** | Jamf Pro, Microsoft Intune, or Iru |
 | **Output** | HTML Only, HTML + PDF, or HTML + DOCX |
-| **Debug Mode** | Saves raw API responses in a `debug-<timestamp>` folder next to the report. See [[Troubleshooting]] |
+| **Debug Mode** | Saves raw API responses in a `debug-<timestamp>` folder in the app's Application Support folder, not next to the report. See [[Troubleshooting]] |
 
 ### Credentials
 
@@ -47,7 +47,7 @@ This matters: an unattended run shouldn't depend on whatever happens to be typed
 
 The same section picker as an interactive run, with all sections selected by default. See [[Report Sections]].
 
-Agents produce the main report only. The Jamf-only extras (guidance document, [[Security Audit]], [[Application Version Check]]) aren't available in scheduled runs.
+Agents produce the main report only. The Jamf-only extras ([[Security Audit]], [[Application Version Check]]) aren't available in scheduled runs.
 
 ---
 
