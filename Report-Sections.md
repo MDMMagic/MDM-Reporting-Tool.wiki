@@ -1,6 +1,6 @@
 # Report Sections
 
-Every section is opt-in, and all are selected by default. Sections are grouped by area, with **Select All** / **Select None** across the lot and a **Clear** per group. The **Customise Report** panel overrides the report title and footer for this run only, and can add a customer logo to the report's top banner.
+Every section is opt-in, and all are selected by default (except sections marked *Coming Soon*, which can't be selected yet). Sections are grouped by area, with **Select All** / **Select None** across the lot and a **Clear** per group. The **Customise Report** panel overrides the report title and footer for this run only, and can add a customer logo to the report's top banner.
 
 > Without a licence, only the Jamf Pro **Settings** sections are available. See [[Licensing]].
 
@@ -24,7 +24,7 @@ Every section is opt-in, and all are selected by default. Sections are grouped b
 | Reenrollment Settings | Onboarding Status | Log Flushing Settings |
 | Accounts | API Integrations | API Roles |
 | SSO Settings | SSO Failover Settings | SMTP Server Settings |
-| LAPS Settings | APNs Certificate | Volume Purchasing Locations |
+| LAPS Settings | APNs Certificate *(coming soon)* | Volume Purchasing Locations |
 | Categories | Departments | Buildings |
 | Sites | Distribution Points | Network Segments |
 
@@ -155,7 +155,7 @@ These aren't section checkboxes. They're chosen on their own screens after the s
 | | | |
 |---|---|---|
 | Tenant Status | Roles | Apple VPP Tokens |
-| Apple MDM Push Certificate | Enrollment Program Tokens | Enrollment Types |
+| Apple MDM Push Certificate *(coming soon)* | Enrollment Program Tokens | Enrollment Types |
 | Assignment Filters | Device Clean-up Rules | |
 
 ### 🍎 macOS (6)
@@ -185,13 +185,15 @@ These aren't section checkboxes. They're chosen on their own screens after the s
 | Unassigned Resources | Configuration profiles (including Settings Catalog), compliance policies, apps and shell scripts with no assignments, so they reach no device or user. Each row links to the item in the Intune admin centre |
 | Expiring Credentials | The Apple MDM push certificate, VPP tokens and enrolment program (ADE) tokens that expire within 60 days or have already expired, in one table, soonest first |
 
-If one of the lists can't be fetched, both sections show a warning naming what's missing, so an empty table isn't mistaken for a clean result.
+If one of the lists can't be fetched, both sections show a warning naming what's missing, so an empty table isn't mistaken for a clean result. Microsoft Graph only returns the Apple MDM push certificate to a signed-in user, not to an app registration, so **Expiring Credentials** will usually list it as missing. Check its expiry in the Intune admin centre under **Devices → Enrollment → Apple → MDM Push Certificate**.
 
 **Other Intune changes worth knowing:**
 
 - **Enrollment Types** has a **Restrictions** column. Click a row to see its per-platform restrictions (platform and personal devices allowed or blocked) and any device limit per user. Built-in defaults show **Default** as their created date.
 - **Enrollment Program Tokens** now show a real status (**valid**, **expiring** within 30 days, **expired** or **error**), worked out from the token's expiry date and last sync error.
 - Dates across Intune sections are shown as `dd-MM-yyyy HH:mm:ss`.
+
+> **APNs Certificate** (Jamf Pro) and **Apple MDM Push Certificate** (Intune) are marked *Coming Soon*. They're shown greyed out with an ⏳ and can't be ticked, and **Select All** and the group toggles skip them. Microsoft Graph doesn't return the Intune push certificate to an app registration (application permissions), so that section can't be filled in through the API yet.
 
 > Sections marked *(deprecated)* reflect Microsoft's own deprecation of those Graph endpoints — they're kept so existing tenants still get the data while they have it.
 
