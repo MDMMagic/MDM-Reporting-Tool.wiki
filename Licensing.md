@@ -47,6 +47,8 @@ Once it's active, the licence window shows the key with the middle two groups hi
 
 Each licence is activated on one Mac. If you deploy the app with MDM, every machine still needs activating.
 
+Activation links the key to a random ID the app creates for this Mac and keeps in the Keychain. No serial number or other hardware ID is sent. If macOS is reinstalled, or that Keychain item is deleted, the Mac counts as a new machine: deactivate first, or contact MDM Magic through [mdmmagic.au](https://mdmmagic.au) to have the key released.
+
 ## Moving a licence to another Mac
 
 Open the licence window on the old Mac and click **Deactivate Licence**. The key is released and can be activated on another Mac.

@@ -50,9 +50,10 @@ Only on the Mac running the app.
 The app does make a few outbound connections:
 
 **Licence check**
-- Contacts a licence server hosted on Cloudflare Workers.
-- Sends the licence key and the Mac's hardware serial number (used to tie the licence to one machine).
-- The server stores the key, the serial number and the activation date. Nothing else is sent.
+- Contacts a licence server hosted on Cloudflare Workers: `mdmreportingtoollicenses.mdmmagic.workers.dev`. If your network uses a firewall or proxy allow-list, allow outbound HTTPS to it.
+- Sends the licence key and a random ID (a UUID) the app creates on first launch and keeps in the Keychain, used to tie the licence to one machine. No serial number or other hardware ID is sent.
+- The server stores the key, that ID and the activation date. Nothing else is sent.
+- Versions released before September 2026 sent the Mac's serial number instead. The first time an updated version runs, it replaces the serial with a random ID on the licence server, so the serial is no longer stored.
 
 **Public reference lookups** — download public data only:
 - Apple's software update catalog, for current XProtect versions.
