@@ -51,6 +51,6 @@ Activation links the key to a random ID the app creates for this Mac and keeps i
 
 ## Moving a licence to another Mac
 
-Open the licence window on the old Mac and click **Deactivate Licence**. The key is released and can be activated on another Mac.
+On the old Mac, **make sure you're online**, then open the licence window and click **Deactivate Licence**. The key is released and can be activated on another Mac. If you're offline, the licence is only removed from that Mac and the key stays linked to it: contact MDM Magic through [mdmmagic.au](https://mdmmagic.au) to have it released.
 
 Licences can be bought at [mdmmagic.au](https://mdmmagic.au).
