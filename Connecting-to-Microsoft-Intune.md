@@ -18,7 +18,7 @@ Tick **Save to Keychain** to store them for next time.
 
 If you report on more than one tenant, save each as a server profile (display name, tenant ID and client ID) and reconnect without retyping anything. Saved profiles appear as buttons under **Saved Servers** on the sign-in screen. Click one to fill in the form. The server button (**Manage saved servers**) opens the manager, where you can add, edit and delete profiles.
 
-Profiles are stored in `IntuneServerStore`, and each client secret is kept in the Keychain.
+Profiles are saved in the app's preferences, and each client secret is kept in the Keychain.
 
 ## Required Graph permissions
 

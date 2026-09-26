@@ -48,7 +48,7 @@ Every API response is written to a `debug-<timestamp>` folder in the app's Appli
 | **App version check matches the wrong app** | The name matched more than one app. Click **Check Versions** and choose the right one when asked, or use a more specific name. |
 | **"Some data could not be fetched" warning above Unused sections** | One or more Jamf lists failed to load (a network error or missing privilege). The warning names them. Results in the Unused group may be incomplete, so don't treat an empty table as clean. |
 | **"Couldn't fetch" warning in an Intune Analysis section** | A Graph list failed to load, usually a missing permission. The results shown are incomplete. |
-| **Intune, Iru, PDF/DOCX or webhooks are locked** | These need a licence. See [[Licensing]]. |
+| **Intune, Iru, PDF/DOCX, webhooks, Security Audit or Application Version Check are locked** | These need a licence once the 72-hour trial has ended. See [[Licensing]]. |
 | **Scheduled agent didn't run** | Agents only run while the app is open. See [[Automated Reports]]. |
 | **Agent failed: "A valid licence is required…"** | Agents need an active licence. See [[Licensing]]. |
 | **Report saved somewhere unexpected** | The configured save path wasn't writable, so it fell back — see [Where reports are saved](Getting-Started#where-reports-are-saved). |

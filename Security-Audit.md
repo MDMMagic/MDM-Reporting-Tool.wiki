@@ -2,6 +2,8 @@
 
 An optional Jamf-only pass, toggled on the **Report Extras** step. It appears in the finished report as its own **Security Audit** section.
 
+> Needs a licence once the 72-hour free trial has ended. Without one, the option shows **Licensed Only**. See [[Licensing]].
+
 ![Report extras](images/08-report-extras.png)
 
 ## What it actually audits
@@ -46,14 +48,3 @@ If GitHub is unreachable the audit still runs; you just get rule IDs instead of 
 
 The separate **Security Compliance** report section (under 🔒 Security on the sections step) shows device security settings across the fleet, such as FileVault, Gatekeeper, SIP and XProtect. It doesn't use Compliance Benchmarks. See [[Report Sections]].
 
-## Implementation
-
-| Component | Role |
-|---|---|
-| `SecurityAuditEngine` | Orchestrates detection → collection → evaluation |
-| `JamfComplianceBenchmarkService` | Detects configured baselines, fetches fleet-wide audit statuses from the EAs |
-| `MSCPRuleService` | Fetches rule IDs and titles from the mSCP repo on GitHub |
-| `SecurityAuditRenderer` | Renders the section into the report |
-| `MSCPBaseline` / `SecurityAuditResult` | Baseline and result models |
-
-The audit appears as a **Security Audit** section in the main report. It isn't exported as a separate file.

@@ -11,9 +11,9 @@ Accepts either a bare instance name (`your-instance`) or a full URL (`https://yo
 | Method | Credentials | Notes |
 |---|---|---|
 | **Username & Password** | Jamf Pro user account | Uses the Classic/Pro token exchange. Privileges are read from the matching account. |
-| **API Client** | Client ID + client secret | OAuth client credentials. Privileges are read from the API role attached to the client. **Needs a licence.** Recommended: a dedicated client with a read-only API role. |
+| **API Client** | Client ID + client secret | OAuth client credentials. Privileges are read from the API role attached to the client. **Needs a licence once the free trial has ended.** Recommended: a dedicated client with a read-only API role. |
 
-Tick **Save to Keychain** (needs a licence) to store the credentials in the macOS Keychain (`GlobalKeychainService`) so they're filled in next time. **Clear Saved** removes them.
+Tick **Save to Keychain** (needs a licence once the free trial has ended) to store the credentials in the macOS Keychain so they're filled in next time. **Clear Saved** removes them.
 
 The Jamf session token is invalidated as soon as each task finishes and is never written to disk. See the [[Security FAQ]].
 
@@ -23,7 +23,7 @@ The Jamf session token is invalidated as soon as each task finishes and is never
 
 ## Saved servers
 
-If you report on more than one instance, save each as a server profile and reconnect without retyping anything. Profiles live in `JamfServerStore`, with their secrets in the Keychain.
+If you report on more than one instance, save each as a server profile and reconnect without retyping anything. Profiles are saved in the app's preferences, with their secrets in the Keychain.
 
 <p align="center">
   <img src="images/03-saved-servers.png" alt="Saved servers" width="470">

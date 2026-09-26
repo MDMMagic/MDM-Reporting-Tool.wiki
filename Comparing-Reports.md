@@ -6,7 +6,7 @@ Pick any two previously-generated HTML reports and diff them.
 
 ## How it works
 
-`ReportDiff` parses both HTML files back into structured snapshots — group → section → table headers and rows — and compares them row by row. Because the report is self-contained, the file *is* the dataset; there's no separate export to keep or database to maintain.
+The app parses both HTML files back into structured snapshots — group → section → table headers and rows — and compares them row by row. Because the report is self-contained, the file *is* the dataset; there's no separate export to keep or database to maintain.
 
 Each row comes back as one of:
 
@@ -25,5 +25,3 @@ Each row comes back as one of:
 - **Drift** — pair it with a daily agent ([[Automated Reports]]) and you have a dated history to diff against any point in the past
 
 Reports are timestamped rather than overwritten precisely so this stays possible.
-
-`ReportDiff` · `ReportCompareView`

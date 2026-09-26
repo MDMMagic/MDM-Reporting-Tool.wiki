@@ -1,48 +1,54 @@
 # Licensing
 
-There's no time-limited trial. Without a licence the app runs in a limited mode that covers Jamf Pro settings reports only. A licence unlocks everything else. Licence status shows as a badge in the app header and in the About window.
+Every new install starts with a **72-hour free trial** with every feature unlocked. When the trial ends, the app keeps working in a limited mode that covers Jamf Pro settings reports only. A licence unlocks everything else again.
 
 <p align="center">
   <img src="images/24-license.png" alt="Licence" width="450">
   <img src="images/25-about.png" alt="About" width="420">
 </p>
 
-## What works without a licence
+## Licence status
 
-| Feature | Unlicensed | Licensed |
+The badge in the app header shows where you stand:
+
+| Badge | Meaning |
+|---|---|
+| **TRIAL · 71h 12m** | Free trial, with the time remaining. Everything is unlocked |
+| **EXPIRED** | The trial has ended and no licence is active. Limited mode |
+| **Licensed** | A licence is active on this Mac. Everything is unlocked |
+
+During the trial, the MDM selection screen shows *"Free trial — … remaining. Enter a License Key to keep full access."* After it ends, it shows **Trial expired — Enter License Key to unlock all platforms**. Clicking the header badge opens the licence window.
+
+## What works after the trial
+
+| Feature | Trial expired, no licence | Trial or licensed |
 |---|---|---|
 | Jamf Pro HTML reports | ✅ | ✅ |
 | Jamf Pro **Settings** sections (API integrations, roles, SMTP, SSO, LAPS and more) | ✅ | ✅ |
 | Jamf **Computers**, **Mobile Devices**, **Security**, **Analysis** and **Unused** sections | — | ✅ |
 | **Microsoft Intune** and **Iru** | — | ✅ |
-| Jamf **API Client** authentication (username/password works without a licence) | — | ✅ |
+| Jamf **API Client** authentication (username/password always works) | — | ✅ |
+| **[[Security Audit]]** | — | ✅ |
+| **[[Application Version Check]]** | — | ✅ |
 | **PDF / DOCX** export | — | ✅ |
 | **Teams / Slack** webhooks | — | ✅ |
 | **Save to Keychain** | — | ✅ |
 | **Automated reports** (agents) | — | ✅ |
 
-Locked options show a padlock and **Licensed Only**. Clicking one opens the licence window. Without a licence, the header badge reads **EXPIRED** and the MDM screen offers to enter a key.
+Locked options are greyed out and show a padlock with **Licensed Only**. Clicking it opens the licence window. If the trial ends while one of these options is switched on, it's switched off for you.
 
-## Activation
+## Activating a licence
 
-**Manage License** in the About window (or clicking the header badge) opens the activation view. Keys look like `MDMRT-…` (29 characters without dashes).
+1. Click the header badge, or **Manage License** in the About window.
+2. Enter your key. Keys look like `MDMRT-XXXXXXXX-XXXXXXXX-XXXXXXXX`.
+3. Click **Activate**.
 
-- `LicenseService` sends the key and the Mac's hardware serial number to the licence worker.
-- The worker returns a signed (Ed25519) licence token tied to that Mac. The key and token are stored in the Keychain.
-- The app checks the token's signature, machine binding and expiry on launch, and renews it in the background before it runs out.
+Once it's active, the licence window shows the key with the middle two groups hidden (`MDMRT-••••••••-••••••••-XXXXXXXX`), so it's safe to have on screen.
 
-The active key is shown masked. **Deactivate Licence** releases it from this Mac so it can be used on another.
+Each licence is activated on one Mac. If you deploy the app with MDM, every machine still needs activating.
 
-Each Mac activates its own licence. If you deploy the app with MDM, every machine still needs activating.
+## Moving a licence to another Mac
 
-## The worker
+Open the licence window on the old Mac and click **Deactivate Licence**. The key is released and can be activated on another Mac.
 
-```
-cloudflare-worker/
-├── worker.js        activation / validation / deactivation endpoints
-└── wrangler.toml    deployment config
-```
-
-Deployed with `wrangler deploy`. The worker base URL is set in `LicenseService`. What the worker stores is covered in the [[Security FAQ]].
-
-`LicenseService` (`LicenceManager`) · `LicenseActivationView`
+Licences can be bought at [mdmmagic.au](https://mdmmagic.au).

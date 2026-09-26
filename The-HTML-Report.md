@@ -47,7 +47,7 @@ For Jamf runs, the [[Security Audit]] and [[Application Version Check]] results 
 
 ## Other output formats
 
-Chosen on the **Options** step. PDF and DOCX need a licence.
+Chosen on the **Options** step. PDF and DOCX need a licence once the free trial has ended.
 
 | Format | File | Notes |
 |---|---|---|
@@ -67,4 +67,4 @@ It's the write-up that goes with the data: the HTML report is what the environme
 
 ## Notifications
 
-If you added a Teams or Slack webhook on the **Options** step, `WebhookService` posts a summary on completion: instance URL, Jamf Pro version, and counts of sections, API calls, policies, profiles and unused items. The report itself isn't sent. Useful for a change-management channel, and the same webhooks are available per-agent in [[Automated Reports]].
+If you added a Teams or Slack webhook on the **Options** step, the app posts a summary on completion: instance URL, Jamf Pro version, and counts of sections, API calls, policies, profiles and unused items. The report itself isn't sent. Useful for a change-management channel, and the same webhooks are available per-agent in [[Automated Reports]].

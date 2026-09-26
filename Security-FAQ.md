@@ -52,7 +52,7 @@ The app does make a few outbound connections:
 **Licence check**
 - Contacts a licence server hosted on Cloudflare Workers.
 - Sends the licence key and the Mac's hardware serial number (used to tie the licence to one machine).
-- The server stores the key, the serial number and the activation date, and returns a signed licence token valid for 25 hours.
+- The server stores the key, the serial number and the activation date. Nothing else is sent.
 
 **Public reference lookups** — download public data only:
 - Apple's software update catalog, for current XProtect versions.

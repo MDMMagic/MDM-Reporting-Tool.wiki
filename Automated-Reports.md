@@ -8,7 +8,7 @@ Agents generate and deliver reports on a schedule.
 
 > **Agents run while the app is open.** This is an in-app scheduler, not a launch daemon. It checks for due agents every minute, and if the app isn't running, scheduled runs don't happen.
 
-> **Agents need a licence.** Without an active licence, a due agent fails with *"A valid licence is required to run automated reports."* See [[Licensing]].
+> **Agents need a licence once the 72-hour free trial has ended.** After that, without an active licence, a due agent fails with *"A valid licence is required to run automated reports."* See [[Licensing]].
 
 ---
 
@@ -69,7 +69,3 @@ Email is always sent over TLS (STARTTLS). There's no option to send without it, 
 ## Output location
 
 The agent's own save folder if one is set, otherwise `~/Desktop/AgentReports/<Agent_Name>/`. Filenames are timestamped, so a daily agent naturally builds a history you can diff — see [[Comparing Reports]].
-
-## Implementation
-
-`ReportAgent` (model) · `AgentStore` (persistence) · `AgentRunner` (scheduling, execution, delivery) · `AgentsView` / `AgentEditView` (UI)

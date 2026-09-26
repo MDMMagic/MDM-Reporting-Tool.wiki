@@ -2,7 +2,7 @@
 
 Every section is opt-in, and all are selected by default (except sections marked *Coming Soon*, which can't be selected yet). Sections are grouped by area, with **Select All** / **Select None** across the lot and a **Clear** per group. The **Customise Report** panel overrides the report title and footer for this run only, and can add a customer logo to the report's top banner.
 
-> Without a licence, only the Jamf Pro **Settings** sections are available. See [[Licensing]].
+> Once the 72-hour free trial has ended, only the Jamf Pro **Settings** sections are available without a licence. See [[Licensing]].
 
 ![Select report sections](images/07-jamf-sections.png)
 

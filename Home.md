@@ -6,8 +6,6 @@ Rather than clicking through each MDM console to piece together a configuration 
 
 ![Choose your MDM](images/01-mdm-selection.png)
 
-> **Internal edition.** This wiki documents the direct-distribution build (`au.mdmmagic.MDMReportingTool`), which includes the licensing service and the Cloudflare activation worker.
-
 ---
 
 ## Highlights
@@ -45,5 +43,5 @@ Rather than clicking through each MDM console to piece together a configuration 
 | **[[Comparing Reports]]** | Diffing two reports |
 | **[[Preferences]]** | Appearance, branding, save paths |
 | **[[Troubleshooting]]** | Diagnostics, debug mode, common failures |
-| **[[Licensing]]** | What works without a licence, activation, and the Cloudflare worker |
+| **[[Licensing]]** | The 72-hour free trial, what works without a licence, and activating a licence |
 | **[[Security FAQ]]** | Answers for security teams approving the tool: TLS, storage, access, tokens |

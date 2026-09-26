@@ -3,7 +3,7 @@
 ## Requirements
 
 - **macOS 15.0 or later**
-- A **licence key** for anything beyond Jamf Pro settings reports. Without one, the app runs in a limited mode; see [[Licensing]].
+- A **licence key**, once the 72-hour free trial ends, for anything beyond Jamf Pro settings reports. Without one, the app runs in a limited mode; see [[Licensing]].
 - API credentials for whichever platform you're reporting on:
 
 | Platform | Needs |
@@ -19,7 +19,7 @@ The app ships as an installer package — there's nothing to build.
 1. Download the latest `.pkg` from **[Releases](https://github.com/MDMMagic/MDM-Reporting-Tool/releases/latest)**.
 2. Double-click it and follow the installer.
 3. Launch **MDM Reporting Tool** from `/Applications`.
-4. Activate your licence on first launch — see [[Licensing]].
+4. The 72-hour free trial starts on first launch, with everything unlocked. Activate your licence any time — see [[Licensing]].
 
 The package is signed with a Developer ID certificate and notarised by Apple, so it installs without any Gatekeeper warnings.
 
@@ -45,7 +45,7 @@ Deactivate the licence first (**About → Manage License → Deactivate Licence*
 
 ## The workflow
 
-The whole app is one coordinator (`GlobalAppCoordinator` / `AppStep`). The progress bar across the top shows six stages: **MDM → Authenticate → Options → Sections → Generate → Done**. You can go back at any point.
+The progress bar across the top shows six stages: **MDM → Authenticate → Options → Sections → Generate → Done**. You can go back at any point.
 
 Jamf Pro runs have two more optional screens inside the Sections stage:
 
@@ -56,7 +56,7 @@ Jamf Pro runs have two more optional screens inside the Sections stage:
 
 ### 1 · MDM
 
-Pick the platform to report on. Without a licence, only Jamf Pro can be selected.
+Pick the platform to report on. Once the trial has ended, only Jamf Pro can be selected without a licence.
 
 ![Choose your MDM](images/01-mdm-selection.png)
 
@@ -72,7 +72,7 @@ For Jamf, the tool also preflights the account's privileges before continuing �
 
 ### 3 · Options
 
-Choose the output format, optionally turn on raw-API debug capture, and add a Microsoft Teams and/or Slack webhook to be notified when the report is ready. PDF/DOCX output and webhooks need a licence.
+Choose the output format, optionally turn on raw-API debug capture, and add a Microsoft Teams and/or Slack webhook to be notified when the report is ready. PDF/DOCX output and webhooks need a licence once the trial has ended.
 
 ![Output and integrations](images/06-output-integrations.png)
 
@@ -94,7 +94,7 @@ See [[Report Sections]] for the full list per platform.
 
 For Jamf, each part of the **Unused** group (Settings, Computers, Mobile Devices) can only be selected when at least one section from the matching main group is selected.
 
-Without a licence, only the Jamf **Settings** sections can be selected. The others show **Licensed Only**.
+Once the trial has ended, only the Jamf **Settings** sections can be selected without a licence. The others show **Licensed Only**.
 
 #### Jamf only: Check Application Versions
 
@@ -138,7 +138,7 @@ The same screen for Intune and Iru runs — the counts reflect how many sections
 
 | Run | Folder |
 |---|---|
-| **Jamf Pro** | The save path set in [[Preferences]] if it exists and is writable, else `~/Desktop/JamfReport`, else `~/Documents/JamfReport` (`ReportOutputLocator`) |
+| **Jamf Pro** | The save path set in [[Preferences]] if it exists and is writable, else `~/Desktop/JamfReport`, else `~/Documents/JamfReport` |
 | **Microsoft Intune** | `~/Desktop/IntuneReport`, falling back to `~/Documents/IntuneReport` |
 | **Iru** | `~/Desktop/IruReport`, falling back to `~/Documents/IruReport` |
 | **Agents** | The agent's own save folder if set, else `~/Desktop/AgentReports/<Agent Name>` — see [[Automated Reports]] |

@@ -4,6 +4,8 @@ An optional Jamf-only step that shows which versions of an app are **actually in
 
 It appears as its own wizard step, **Check Application Versions**, after you pick report sections and before **Report Extras**. It's switched off by default and doesn't depend on which report sections you picked. If you only want the version check, select no sections and turn this on.
 
+> Needs a licence once the 72-hour free trial has ended. Without one, the option shows **Licensed Only**. See [[Licensing]].
+
 ---
 
 ## How to use it
