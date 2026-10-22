@@ -17,6 +17,10 @@ Each row comes back as one of:
 | **Changed** | Present in both, with different cell values — the previous values are kept so you can see both sides |
 | **Same** | Unchanged |
 
+Rows are matched on their first column. When several rows share the same first value (two policies with the same name, for example), each one is kept and compared in order, rather than the last one overwriting the others.
+
+If a file can't be read as a report, its slot shows a red warning and the app names the file. Choosing a new file in either slot clears the previous comparison.
+
 ## Why you'd use it
 
 - **Change control** — what actually changed in this instance since last month's report

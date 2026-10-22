@@ -14,7 +14,9 @@ The baselines to audit are **detected automatically** from the Compliance Benchm
 
 > Detected baseline: CIS Level 2. This will be audited.
 
-If more than one baseline is configured, each one gets a checkbox (all ticked by default), so you can leave some out. If none are found, the app warns you that there's nothing to audit.
+If more than one baseline is configured, each one gets a checkbox (all ticked by default), so you can leave some out. At least one has to stay ticked. If none are found, the app warns you that there's nothing to audit.
+
+The detected baselines are remembered for that server, so going **Back** and **Continue** doesn't query Jamf again. If you connect to a different server, they're detected again, and any choices left over from the previous server are dropped. If detection fails, coming back to the screen tries again.
 
 Rules enforced by **both configuration profiles and scripts** are covered.
 
@@ -37,6 +39,16 @@ GitHub is consulted for two things, both cosmetic:
 2. The full rule-ID manifest for a detected baseline, so rules that currently pass on **every** device still get a row — otherwise the audit would only ever show rules that have failed somewhere, which reads as a much smaller baseline than it is
 
 If GitHub is unreachable the audit still runs; you just get rule IDs instead of titles.
+
+## Incomplete results
+
+The Security Audit section starts with an **Incomplete results** warning, and the progress list shows **Security Audit (incomplete)**, when:
+
+- some device inventory pages couldn't be read, so pass and fail counts may be understated
+- some rule titles couldn't be fetched from GitHub, so those rules are shown by ID
+- the rule manifest couldn't be fetched from GitHub, so only rules failing on at least one device are listed
+
+A partial audit is never presented as all clear.
 
 ## Limitations
 

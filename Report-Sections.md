@@ -13,6 +13,30 @@ Every section is opt-in, and all are selected by default (except sections marked
 
 ---
 
+## Secrets are redacted
+
+Reports get emailed, attached to tickets and shared with customers, so anything that would grant access is removed before it's rendered. Redacted values show as `[REDACTED]`.
+
+| Where | What's redacted |
+|---|---|
+| **Configuration profile XML and `.mobileconfig` downloads** (Jamf macOS and mobile profiles, Intune custom profiles, Iru custom profiles) | Passwords, shared secrets, pre-shared keys, SCEP challenges, tokens, API and licence keys, PINs, and the contents of PKCS#12 and PEM certificate identity payloads. The downloaded profile is still a valid plist, but its secrets are placeholders, so don't deploy it. |
+| **Script bodies** (Jamf scripts and extension attributes, Intune shell scripts and custom attributes, Iru custom scripts and custom app install scripts) | Likely hard-coded credentials: `Authorization` headers and bearer tokens, `curl -u user:pass`, assignments like `API_TOKEN="…"` or `password=…`, password flags, `security`, `dscl` and `networksetup` passwords, and `<key>Password</key>` values in embedded plists |
+| **Jamf SSO Failover** | The failover URL's query string, which carries the failover key |
+| **Iru Blueprints** | Enrollment codes, which let anyone enroll a device into the blueprint |
+| **Iru Custom Apps** | Signed download URLs. The package links to the item in the Iru console instead |
+
+Script redaction is heuristic, so review scripts before sharing a report. Variables, command substitutions and paths are left alone, because they can't be a literal secret.
+
+## Incomplete data
+
+Listings are paged, and there's a safety limit on how many pages the app reads for each one: 500 for Jamf Pro, 100 for Intune and Iru. If a listing is longer, or a fetch fails, the report never presents what it has as complete:
+
+- An **Incomplete data** banner at the top of the report names each listing that couldn't be read in full.
+- Sections built from a failed or partial fetch show a warning, or **Couldn't verify** for analysis results. An empty table under one of these warnings doesn't mean nothing was found.
+- The completion screen and any webhook summary say the report is incomplete.
+
+---
+
 ## Jamf Pro — 65 sections
 
 ### ⚙️ Settings (24)
@@ -67,7 +91,7 @@ Two more checks look at deployed macOS configuration profiles instead of device 
 
 Both read the `com.apple.loginwindow` settings, whether they're set with Jamf's **Login Window** payload or an **Application & Custom Settings** payload for that domain. A profile counts as deployed if it has a scope or if a Computer PreStage installs it.
 
-If some inventory pages or profiles can't be fetched, the section says so, so you know the totals are incomplete.
+If some inventory pages or profiles can't be fetched, the section says so, so you know the totals are incomplete. A partial inventory scan is never shown as **Up to Date** for XProtect.
 
 This section is separate from the optional [[Security Audit]], which reports on Jamf's Compliance Benchmarks.
 
@@ -129,10 +153,12 @@ In the section picker and in the report, these are split into **Settings**, **Co
 **Organizational Data Not Linked** treats an item as linked when:
 
 - **Buildings / departments:** a Mac is assigned to it, a network segment overrides to it, or any policy, profile, app or restricted software targets or excludes it. Mobile device assignments aren't checked, because Jamf Pro has no bulk API for them. A building or department used only by mobile devices can therefore show up here, so check it before you delete it.
-- **Categories:** a policy, configuration profile, Mac app, mobile app or mobile profile uses it. Categories used only by packages, scripts, printers or patch titles aren't checked, so they can show up here too.
+- **Categories:** a policy, configuration profile, Mac app, mobile app, mobile profile, script or package uses it. Categories used only by printers or patch titles aren't checked, so they can show up here too.
 - **Network segments:** the segment overrides to a real building or department, or it's used as a scope limitation or exclusion.
 
-**Incomplete data.** If any of the lists these sections are built from can't be fetched (a network error or a missing privilege, for example), the report shows a warning naming what's missing. An empty table then doesn't mean nothing is unused.
+**Empty static groups.** A group's member count is read from the Jamf Pro API, falling back to the Classic API. If neither reports it, the group is treated as unknown, not empty, and the section is marked as incomplete.
+
+**Incomplete data.** If any of the lists these sections are built from can't be fetched (a network error or a missing privilege, for example), the affected results are marked **Couldn't verify** and the report names what's missing. An empty table then doesn't mean nothing is unused, and items listed may actually be in use, so don't delete anything based on it. If an individual policy, profile or app can't be read, it's shown as an error row, never as a row with a blank scope.
 
 ---
 
@@ -182,16 +208,21 @@ These aren't section checkboxes. They're chosen on their own screens after the s
 
 | Section | Shows |
 |---|---|
-| Unassigned Resources | Configuration profiles (including Settings Catalog), compliance policies, apps and shell scripts with no assignments, so they reach no device or user. Each row links to the item in the Intune admin centre |
+| Unassigned Resources | macOS and iOS configuration profiles (including Settings Catalog), compliance policies, apps and shell scripts that reach no device or user: no assignments, or only exclusions. Each row links to the item in the Intune admin centre |
 | Expiring Credentials | The Apple MDM push certificate, VPP tokens and enrolment program (ADE) tokens that expire within 60 days or have already expired, in one table, soonest first |
 
 If one of the lists can't be fetched, both sections show a warning naming what's missing, so an empty table isn't mistaken for a clean result. Microsoft Graph only returns the Apple MDM push certificate to a signed-in user, not to an app registration, so **Expiring Credentials** will usually list it as missing. Check its expiry in the Intune admin centre under **Devices → Enrollment → Apple → MDM Push Certificate**.
+
+**Unassigned Resources** leaves out items that are unassigned by design: VPP and Apple Business Manager store apps (they appear automatically when licences are bought) and the managed-app entries Intune creates for App Protection. Windows and Android objects are left out too. If Graph returns an item without its assignment data, it's listed separately as unchecked rather than called unassigned.
 
 **Other Intune changes worth knowing:**
 
 - **Enrollment Types** has a **Restrictions** column. Click a row to see its per-platform restrictions (platform and personal devices allowed or blocked) and any device limit per user. Built-in defaults show **Default** as their created date.
 - **Enrollment Program Tokens** now show a real status (**valid**, **expiring** within 30 days, **expired** or **error**), worked out from the token's expiry date and last sync error.
-- Dates across Intune sections are shown as `dd-MM-yyyy HH:mm:ss`.
+- **macOS and iOS Compliance Policies** have a **Scheduled Actions** column: the number of non-compliance actions (block, notify, retire and so on), with the action types in a tooltip. If Graph won't return them, the column shows a dash, not 0.
+- **App Protection Policies** also lists Windows Information Protection policies, labelled in the **Type** column, but doesn't include them in the count.
+- **Tenant Status** reports an error, rather than an empty tenant, if nothing could be fetched.
+- Dates across Intune sections are shown as `dd/MM/yyyy @ HH:mm` in the Mac's local time zone, the same as the Jamf Pro and Iru reports.
 
 > **APNs Certificate** (Jamf Pro) and **Apple MDM Push Certificate** (Intune) are marked *Coming Soon*. They're shown greyed out with an ⏳ and can't be ticked, and **Select All** and the group toggles skip them. Microsoft Graph doesn't return the Intune push certificate to an app registration (application permissions), so that section can't be filled in through the API yet.
 
@@ -225,3 +256,15 @@ If one of the lists can't be fetched, both sections show a warning naming what's
 | | |
 |---|---|
 | Threat Detections | Vulnerabilities |
+
+**Threat Detections** includes threats that haven't been quarantined, since they're the ones that still need action. They're listed first, then quarantined, then released, newest first within each.
+
+**Vulnerabilities** needs the Vulnerability Management add-on in your Iru plan. Without it, the section says so instead of showing an error.
+
+**Other Iru changes worth knowing:**
+
+- Sections for features your tenant doesn't have (threats, vulnerabilities, tags, in-house apps, integrations, ADE and others) show a neutral **not available** note, not an error. See [Connecting to Iru](Connecting-to-Iru#features-your-plan-doesnt-include).
+- **Blueprints** mask the enrollment code.
+- **Devices** shows Lost Mode from its own status, separately from whether the device is reported missing.
+- Missing values show as a dash, never `<null>` or a false ✗.
+- Dates are shown as `dd/MM/yyyy @ HH:mm` in the Mac's local time zone.

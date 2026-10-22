@@ -37,6 +37,12 @@ Each machine still activates its own licence — see [[Licensing]].
 
 Download the newer package and run it over the top. The app is replaced in place; preferences, saved server profiles, scheduled agents and anything held in the Keychain are left alone.
 
+### Closing and quitting
+
+The app has a single window. Closing it (⌘W) leaves the app running so scheduled agents keep working. Click the Dock icon to bring the window back.
+
+Quitting (⌘Q, or the power button in the header) asks you to confirm if a report is being generated or an automated report is running. It doesn't ask when the Mac is logging out, restarting or shutting down.
+
 ### Uninstalling
 
 Deactivate the licence first (**About → Manage License → Deactivate Licence**) so the key is released from the machine, then delete the app from `/Applications`. Preferences and the debug log stay in `~/Library/Application Support/com.mdmmagic.MDMReportingTool/`, and saved credentials stay in the Keychain until you remove them.
@@ -63,6 +69,10 @@ Pick the platform to report on. Once the trial has ended, only Jamf Pro can be s
 ### 2 · Authenticate
 
 Enter credentials for the selected platform. Nothing continues until the connection has actually been tested, so a bad URL or an expired secret surfaces here rather than halfway through a run. Credentials can be saved to the macOS Keychain, and every platform supports saved server profiles for quick reconnects.
+
+Spaces and line breaks pasted around IDs, tokens and URLs are trimmed for you.
+
+**Save to Keychain** only affects this connection. Leaving it unticked no longer deletes credentials you saved before, because automated reports may depend on them. To remove saved credentials, use **Clear Saved**. It asks you to confirm and names any automated reports that will stop working.
 
 ![Jamf Pro authentication](images/02-jamf-auth.png)
 
@@ -117,11 +127,15 @@ Each selected section runs against the live API, with overall progress, the curr
 
 ![Generating report](images/09-generating.png)
 
-A run can be cancelled at any point.
+A run can be cancelled at any point. Cancelling stops the run straight away, deletes any report files it had already written, and sends no webhook notifications, so a half-finished report is never left behind.
+
+If you try to quit the app while a report is generating, it asks you to confirm first.
 
 ### 6 · Done
 
 The completion screen shows how many sections ran and how many API calls they took. It has buttons to open the report, PDF and DOCX, to show the folder in Finder, and to open the debug folder if debug mode was on.
+
+If anything couldn't be fetched, or a webhook failed, an orange **Some data may be incomplete** box lists the problems (the first six, with the rest in the report). Treat those parts of the report as unverified.
 
 ![Report complete](images/10-report-complete-jamf.png)
 
@@ -138,9 +152,11 @@ The same screen for Intune and Iru runs — the counts reflect how many sections
 
 | Run | Folder |
 |---|---|
-| **Jamf Pro** | The save path set in [[Preferences]] if it exists and is writable, else `~/Desktop/JamfReport`, else `~/Documents/JamfReport` |
-| **Microsoft Intune** | `~/Desktop/IntuneReport`, falling back to `~/Documents/IntuneReport` |
-| **Iru** | `~/Desktop/IruReport`, falling back to `~/Documents/IruReport` |
+| **Jamf Pro, Microsoft Intune and Iru** | The save folder set in [[Preferences]] if it exists and is writable, else the Desktop (`~/Desktop`), else `~/Documents/JamfReport` |
 | **Agents** | The agent's own save folder if set, else `~/Desktop/AgentReports/<Agent Name>` — see [[Automated Reports]] |
 
-Filenames are timestamped, e.g. `iru_report_20260922_183456.html`, so runs never overwrite each other. That's what makes [[Comparing Reports]] useful. If debug mode is on, the raw API responses go in a `debug-<timestamp>` folder in the app's Application Support folder, not next to the report. See [[Troubleshooting]].
+> **Changed in 1.0.2:** Reports used to go to a `JamfReport`, `IntuneReport` or `IruReport` folder on the Desktop. With no save folder set, all three platforms now save straight to the Desktop. Reports already in the old folders aren't moved.
+
+A save folder chosen in Preferences keeps working after the app restarts. If you chose it in an earlier version and reports start landing in the default folder, choose it again in [[Preferences]].
+
+Filenames start with the platform and are timestamped, e.g. `JamfReport-20261022_183456.html`, `IntuneReport-…` or `IruReport-…`, so runs never overwrite each other. A PDF or DOCX export has the same name as its report. Reports made before 1.0.2 were named like `iru_report_20260922_183456.html`. That's what makes [[Comparing Reports]] useful. If debug mode is on, the raw API responses go in a `debug-<timestamp>` folder in the app's Application Support folder, not next to the report. See [[Troubleshooting]].

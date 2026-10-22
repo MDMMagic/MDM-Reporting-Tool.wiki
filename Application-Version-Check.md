@@ -15,7 +15,7 @@ It appears as its own wizard step, **Check Application Versions**, after you pic
 3. Optionally, fill in **Only include devices with an inventory update within the last _n_ day(s)** to leave out Macs whose inventory is out of date. Leave it blank to include every Mac.
 4. Click **Check Versions** to run the check straight away and see the results in the app. You can also just click **Continue**, and the check will run while the report generates.
 
-When you check in the app, the report reuses those results instead of scanning the fleet again.
+When you check in the app, the report reuses those results instead of scanning the fleet again, as long as the server, the app names and the inventory age limit haven't changed. If you change any of them, the old results are cleared and you need to check again (or let the check run with the report). Going **Back** and **Continue** keeps the results and any choices you made.
 
 ## What it checks
 
@@ -32,7 +32,7 @@ When a limit is set, Macs with an older inventory date, or none, are left out. T
 
 ## Matching app names
 
-Names are matched on **whole words**, ignoring case. `Edge` matches **Microsoft Edge**, but not **Ledger Live** or **Edger**.
+Names are matched on **whole words**, ignoring case. `Edge` matches **Microsoft Edge**, but not **Ledger Live** or **Edger**. Names with symbols work too: `C++` matches **Visual C++ Redistributable** and `.NET` matches **Microsoft .NET Runtime**.
 
 A name can still match more than one app. When you click **Check Versions**, the app asks you to choose:
 
@@ -53,7 +53,16 @@ If the check only runs during report generation, nobody is asked to choose. The 
 | **Mixed** | Some Macs have the latest version and some don't |
 | **Outdated** | No Mac has the latest version |
 | **Not Deployed** | The app wasn't found on any managed Mac |
+| **On Homebrew** | Homebrew has the app but doesn't track its version, usually because it updates itself. The latest version shows as **Auto-updating**, and installed versions aren't compared |
 | **Unknown** | No Homebrew match, so there's no latest version to compare against |
+
+Versions are compared number by number, so `10.0` is newer than `9.9`, `1.2` is the same as `1.2.0`, and a build number in brackets doesn't upset the comparison. A pre-release such as `1.0b1` counts as older than `1.0`. A version that can't be compared, such as `Unknown`, counts as neither up to date nor outdated, so the app shows as **Mixed** rather than a false **Outdated**.
+
+If Homebrew can't be reached or returns an error (a rate limit, for example), the result says so. It isn't reported as "Not found on Homebrew".
+
+## Incomplete scans
+
+If some pages of device inventory can't be read from Jamf Pro, the results say how many pages failed and roughly how many devices that covers, both in the app and in the report. Installed-version counts may then be understated.
 
 ## In the report
 
