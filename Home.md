@@ -4,7 +4,7 @@ A native macOS (SwiftUI) app that connects to your MDM platform's API and genera
 
 Rather than clicking through each MDM console to piece together a configuration snapshot, you pick a platform, authenticate, choose your sections, and the tool pulls everything over the API and renders it into a self-contained interactive HTML report — optionally with a PDF or DOCX alongside.
 
-![Choose your MDM](images/01-mdm-selection.png)
+<img src="images/01-mdm-selection.png" alt="Choose your MDM" width="760">
 
 ---
 
