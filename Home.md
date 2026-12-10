@@ -12,7 +12,7 @@ Rather than clicking through each MDM console to piece together a configuration 
 
 | | |
 |---|---|
-| **Three MDM platforms** | Jamf Pro (65 sections), Microsoft Intune via Graph (23 sections), Iru (15 sections) |
+| **Three MDM platforms** | Jamf Pro (72 sections), Microsoft Intune via Graph (23 sections), Iru (15 sections) |
 | **Branded HTML reports** | Interactive, filterable, collapsible, light/dark, printable — one self-contained file |
 | **Export formats** | HTML, HTML + PDF, HTML + DOCX |
 | **Guidance document** | *Coming soon.* A companion `.docx` with Findings / Impact / Details / Recommendations per section |
@@ -25,9 +25,18 @@ Rather than clicking through each MDM console to piece together a configuration 
 | **Secrets kept out of reports** | Passwords, shared secrets, SCEP challenges and certificate identities in profiles, and likely credentials in scripts, are shown as `[REDACTED]` |
 | **Honest about gaps** | If something couldn't be fetched, the report, the completion screen and any webhook say so. A partial result is never shown as an all-clear |
 | **Read-only and local** | Never writes to your MDM; no vendor backend, no telemetry. See the [[Security FAQ]] |
-| **Permission preflight** | Verifies all 19 required Jamf read privileges before a run starts |
+| **Permission preflight** | Checks the core Jamf read privileges before a run starts |
+| **Identifies itself to Jamf** | Every Jamf request carries the User-Agent `MDM-Reporting-Tool/<version>`. See [[Jamf Integration Reference]] |
 
 ---
+
+## What's new since 1.0.2
+
+- **7-day free trial.** The trial is now 7 days instead of 72 hours, with everything unlocked.
+- **Demo mode after the trial.** When the trial ends without a licence, the app no longer runs Settings-only reports. It shows the sample **ACME Corporation** demo report instead, and Jamf Pro, Intune and Iru need a licence. See [[Licensing]].
+- **Jamf Platform API.** Add optional Jamf Platform API credentials on the Jamf Pro sign-in screen to include the new **Platform Blueprints** section. Saved Servers has a **Jamf Platform API** tab. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#jamf-platform-api-optional).
+- **Seven new Jamf Pro sections:** Webhooks, User Extension Attributes and Disk Encryption Configurations (Settings), Patch Management and Restricted Software (Computers), Platform Blueprints (Jamf Platform) and macOS Update Currency (Security). See [[Report Sections]].
+- **Jamf requests identify the app.** Every request to Jamf Pro and the Jamf Platform API carries the User-Agent `MDM-Reporting-Tool/<version>`. See [[Jamf Integration Reference]].
 
 ## What's new in 1.0.2
 
@@ -58,5 +67,7 @@ Rather than clicking through each MDM console to piece together a configuration 
 | **[[Comparing Reports]]** | Diffing two reports |
 | **[[Preferences]]** | Appearance, branding, save paths |
 | **[[Troubleshooting]]** | Diagnostics, debug mode, common failures |
-| **[[Licensing]]** | The 72-hour free trial, what works without a licence, and activating a licence |
+| **[[Licensing]]** | The 7-day free trial, the demo report, and activating a licence |
+| **[[Jamf Integration Reference]]** | The Jamf endpoints the app reads, the privileges for each section, its User-Agent, and how it limits load on Jamf Pro |
+| **[[Support]]** | How to get help and contact MDM Magic |
 | **[[Security FAQ]]** | Answers for security teams approving the tool: TLS, storage, access, tokens |

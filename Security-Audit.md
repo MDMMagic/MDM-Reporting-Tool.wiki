@@ -2,7 +2,7 @@
 
 An optional Jamf-only pass, toggled on the **Report Extras** step. It appears in the finished report as its own **Security Audit** section.
 
-> Needs a licence once the 72-hour free trial has ended. Without one, the option shows **Licensed Only**. See [[Licensing]].
+> Needs a licence once the 7-day free trial has ended. Without one, the option shows **Licensed Only**. See [[Licensing]].
 
 ![Report extras](images/08-report-extras.png)
 

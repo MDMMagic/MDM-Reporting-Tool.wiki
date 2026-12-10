@@ -25,3 +25,7 @@
 
 **Security**
 - [[Security FAQ]]
+- [[Jamf Integration Reference]]
+
+**Help**
+- [[Support]]

@@ -56,7 +56,8 @@ Every API response is written to a `debug-<timestamp>` folder in the app's Appli
 | **App version check matches the wrong app** | The name matched more than one app. Click **Check Versions** and choose the right one when asked, or use a more specific name. |
 | **"Some data could not be fetched" warning above Unused sections** | One or more Jamf lists failed to load (a network error or missing privilege). The warning names them. Results in the Unused group may be incomplete, so don't treat an empty table as clean. |
 | **"Couldn't fetch" warning in an Intune Analysis section** | A Graph list failed to load, usually a missing permission. The results shown are incomplete. |
-| **Intune, Iru, PDF/DOCX, webhooks, Security Audit or Application Version Check are locked** | These need a licence once the 72-hour trial has ended. See [[Licensing]]. |
+| **Jamf Pro, Intune and Iru are locked, and only the demo report works** | The 7-day trial has ended and the app is in demo mode. Activate a licence. See [[Licensing]]. |
+| **Platform Blueprints says it needs Platform API credentials** | Add Jamf Platform API credentials on the Jamf Pro sign-in screen. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#jamf-platform-api-optional). |
 | **Teams notification failed** | Check the webhook URL starts with `https://`. Both Teams Workflows (Power Automate) and older connector URLs work. See [Notifications](The-HTML-Report#notifications). |
 | **Scheduled agent didn't run** | Agents only run while the app is open. Closing the window is fine; quitting isn't. See [[Automated Reports]]. |
 | **Agent failed: "A valid licence is required…"** | Agents need an active licence. See [[Licensing]]. |
@@ -73,5 +74,8 @@ Every API response is written to a `debug-<timestamp>` folder in the app's Appli
 | **App is licence-locked** | See [[Licensing]]. |
 
 ## Reporting an issue
+
+See also [[Support]].
+
 
 Open an issue at [MDM-Reporting-Tool/issues](https://github.com/MDMMagic/MDM-Reporting-Tool/issues) with the run's diagnostics log attached, and the `debug-<timestamp>` folder if the problem is a specific section. Redact instance URLs and any identifying data first — the raw API captures contain real inventory.

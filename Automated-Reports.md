@@ -8,7 +8,7 @@ Agents generate and deliver reports on a schedule.
 
 > **Agents run while the app is open.** This is an in-app scheduler, not a launch daemon. It starts when the app launches and checks for due agents every minute. Closing the window (⌘W) leaves the app and its scheduler running. Click the Dock icon to bring the window back. If the app isn't running, scheduled runs don't happen.
 
-> **Agents need a licence once the 72-hour free trial has ended.** After that, without an active licence, a due agent fails with *"A valid licence is required to run automated reports."* If an agent is due right after the app launches, it waits for the licence to be checked online first instead of failing. See [[Licensing]].
+> **Agents need a licence once the 7-day free trial has ended.** After that, without an active licence, a due agent fails with *"A valid licence is required to run automated reports."* If an agent is due right after the app launches, it waits for the licence to be checked online first instead of failing. See [[Licensing]].
 
 ---
 

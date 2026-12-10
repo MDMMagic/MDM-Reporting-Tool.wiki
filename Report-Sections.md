@@ -2,7 +2,9 @@
 
 Every section is opt-in, and all are selected by default (except sections marked *Coming Soon*, which can't be selected yet). Sections are grouped by area, with **Select All** / **Select None** across the lot and a **Clear** per group. The **Customise Report** panel overrides the report title and footer for this run only, and can add a customer logo to the report's top banner.
 
-> Once the 72-hour free trial has ended, only the Jamf Pro **Settings** sections are available without a licence. See [[Licensing]].
+> Once the 7-day free trial has ended, reports need a licence. Without one, only the sample demo report is available. See [[Licensing]].
+
+> For the Jamf Pro privileges each section needs, see [Jamf Integration Reference](Jamf-Integration-Reference#privileges-by-section).
 
 ![Select report sections](images/07-jamf-sections.png)
 
@@ -37,9 +39,9 @@ Listings are paged, and there's a safety limit on how many pages the app reads f
 
 ---
 
-## Jamf Pro — 65 sections
+## Jamf Pro — 72 sections
 
-### ⚙️ Settings (24)
+### ⚙️ Settings (27)
 
 | | | |
 |---|---|---|
@@ -51,15 +53,16 @@ Listings are paged, and there's a safety limit on how many pages the app reads f
 | LAPS Settings | APNs Certificate *(coming soon)* | Volume Purchasing Locations |
 | Categories | Departments | Buildings |
 | Sites | Distribution Points | Network Segments |
+| Webhooks | User Extension Attributes | Disk Encryption Configurations |
 
-### 🖥️ Computers (10)
+### 🖥️ Computers (12)
 
 | | | |
 |---|---|---|
 | Policies | Configuration Profiles | Scripts |
 | Packages | Mac Applications | Computer Extension Attributes |
 | Smart Computer Groups | Static Computer Groups | Computer Advanced Searches |
-| Computer Prestages | | |
+| Computer Prestages | Patch Management | Restricted Software |
 
 ### 📱 Mobile Devices (7)
 
@@ -69,7 +72,11 @@ Listings are paged, and there's a safety limit on how many pages the app reads f
 | Smart Mobile Device Groups | Static Mobile Device Groups | Mobile Advanced Searches |
 | Mobile Device Prestages | | |
 
-### 🔒 Security (1)
+### ☁️ Jamf Platform (1)
+
+**Platform Blueprints** lists the Blueprints in your Jamf Platform environment, with their deployment status and the device groups they're scoped to. It reads the **Jamf Platform API**, not Jamf Pro, so it's only available when you've added Jamf Platform API credentials on the sign-in screen. Without them it shows **Needs Platform API credentials**. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#jamf-platform-api-optional).
+
+### 🔒 Security (2)
 
 **Security Compliance** checks every managed Mac's security settings in inventory and shows how many pass, fail or aren't reported for each:
 
@@ -94,6 +101,8 @@ Both read the `com.apple.loginwindow` settings, whether they're set with Jamf's 
 If some inventory pages or profiles can't be fetched, the section says so, so you know the totals are incomplete. A partial inventory scan is never shown as **Up to Date** for XProtect.
 
 This section is separate from the optional [[Security Audit]], which reports on Jamf's Compliance Benchmarks.
+
+**macOS Update Currency** compares the macOS versions on your managed Macs with the current macOS releases published by the [SOFA feed](https://sofafeed.macadmins.io). It shows a reference table of the latest releases, then a breakdown of your fleet by macOS version, so you can see how many Macs are behind. If the SOFA feed can't be reached, the fleet breakdown is still shown.
 
 ### 🔍 Analysis (3)
 

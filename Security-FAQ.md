@@ -58,8 +58,11 @@ The app does make a few outbound connections:
 - Requests are rate-limited.
 - Versions released before September 2026 sent the Mac's serial number instead. The first time an updated version runs, it replaces the serial with a random ID on the licence server, so the serial is no longer stored.
 
+**Jamf Platform API** — only if you add Jamf Platform API credentials for the Platform Blueprints section: `us.api.jamfcloud.com`, `eu.api.jamfcloud.com` or `apac.api.jamfcloud.com`. Read-only.
+
 **Public reference lookups** — download public data only:
 - Apple's software update catalog, for current XProtect versions.
+- The SOFA feed (`sofafeed.macadmins.io`), for the current macOS releases in macOS Update Currency.
 - NIST's macOS Security Compliance Project baselines on GitHub.
 - The Homebrew API, for the latest app versions. The names of the apps being version-checked are included in the request URL; no device or user data is sent.
 
@@ -71,20 +74,19 @@ The app does make a few outbound connections:
 
 The app is **read-only**. Every request it sends to an MDM reads data, apart from the requests that obtain, refresh or invalidate its own session token. It cannot change anything in Jamf Pro, Intune or Iru.
 
-**Jamf Pro** — 19 read-only privileges. The app checks these at sign-in and warns if any are missing. An **API Client with a dedicated read-only API Role** is recommended over username/password.
+**Jamf Pro** — read-only privileges. The app checks the 18 core ones at sign-in and warns if any are missing. The full list, by section, is in the [[Jamf Integration Reference]]. An **API Client with a dedicated read-only API Role** is recommended over username/password.
 
 <details>
 <summary>Full list of Jamf Pro privileges</summary>
 
-- Read Jamf Pro User Accounts
+- Read Accounts
 - Read Computers
 - Read Mobile Devices
 - Read Policies
 - Read Scripts
 - Read Packages
-- Read Configuration Profiles
 - Read macOS Configuration Profiles
-- Read Mobile Device Configuration Profiles
+- Read iOS Configuration Profiles
 - Read Categories
 - Read Departments
 - Read Buildings

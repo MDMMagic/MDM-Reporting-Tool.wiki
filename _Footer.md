@@ -1,1 +1,1 @@
-MDM Reporting Tool — internal edition · [mdmmagic.au](https://mdmmagic.au) · [Log issues & feature requests](https://github.com/MDMMagic/MDM-Reporting-Tool/issues)
+MDM Reporting Tool © MDM Magic · [mdmmagic.au](https://mdmmagic.au) · [Releases](https://github.com/MDMMagic/MDM-Reporting-Tool/releases) · [Log issues & feature requests](https://github.com/MDMMagic/MDM-Reporting-Tool/issues) · [[Support]] · [info@mdmmagic.au](mailto:info@mdmmagic.au)

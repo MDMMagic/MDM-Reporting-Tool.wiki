@@ -30,6 +30,24 @@ The Jamf session token is invalidated as soon as each task finishes and is never
 
 **Check & Continue** authenticates first — a wrong URL, expired secret, or disabled account fails here, not halfway through a report.
 
+Every request to Jamf Pro carries the User-Agent `MDM-Reporting-Tool/<version>`, so the app's traffic can be identified in Jamf Pro and proxy logs. See [[Jamf Integration Reference]].
+
+---
+
+## Jamf Platform API (optional)
+
+The **Platform Blueprints** section reads Blueprints from the **Jamf Platform API**, which uses its own credentials. Everything else in the report works without them.
+
+On the sign-in screen, open **Jamf Platform API** (*Optional · for Platform Blueprints sections*) and fill in:
+
+| Field | What to enter |
+|---|---|
+| **Region** | **US**, **EU** or **APAC**: where your Jamf Platform environment is hosted |
+| **Client ID** and **Client Secret** | A Jamf Platform API client with read access to Blueprints and device groups |
+| **Environment ID** | Your Jamf Platform environment ID. It's sent with every request |
+
+**Save as Profile** keeps them for next time, with the secret in the Keychain. Saved Servers has a **Jamf Platform API** tab for these profiles.
+
 ---
 
 ## Saved servers
@@ -55,24 +73,76 @@ After authenticating, the tool preflights the account (or API role) against the 
 
 ![Permissions verified](images/05-permissions-verified.png)
 
-The 19 checked privileges:
+The 18 checked privileges:
 
 | | |
 |---|---|
-| Read Jamf Pro User Accounts | Read Computers |
+| Read Accounts | Read Computers |
 | Read Mobile Devices | Read Policies |
 | Read Scripts | Read Packages |
-| Read Configuration Profiles | Read macOS Configuration Profiles |
-| Read Mobile Device Configuration Profiles | Read Categories |
-| Read Departments | Read Buildings |
-| Read Sites | Read Computer Extension Attributes |
-| Read Mobile Device Extension Attributes | Read API Roles |
-| Read API Integrations | Read SMTP Server |
-| Read SSO Settings | |
+| Read macOS Configuration Profiles | Read iOS Configuration Profiles |
+| Read Categories | Read Departments |
+| Read Buildings | Read Sites |
+| Read Computer Extension Attributes | Read Mobile Device Extension Attributes |
+| Read API Roles | Read API Integrations |
+| Read SMTP Server | Read SSO Settings |
 
 Everything the tool needs is **read-only** — it never writes to your Jamf instance.
 
-Some sections also read objects outside these 19, for example **Read Mac Applications**, **Read Restricted Software**, **Read Dock Items** and **Read Network Segments** for the **Unused** sections in [[Report Sections]]. The preflight doesn't check these. If one is missing, the section that needs it shows no data.
+Some sections read more than these 18, for example **Read Mac Applications**, **Read Restricted Software**, **Read Dock Items** and **Read Network Segments**. The preflight doesn't check these. If one is missing, the section that needs it shows no data.
+
+### A read-only API role for every section
+
+To report on everything, create an API role in **Jamf Pro → Settings → System → API roles and clients** with these privileges. They're all read-only. Leave out the ones for sections you don't use: [Privileges by section](Jamf-Integration-Reference#privileges-by-section) says which section needs which.
+
+```
+Read Accounts
+Read Activation Code
+Read Advanced Computer Searches
+Read Advanced Mobile Device Searches
+Read API Integrations
+Read API Roles
+Read Automatically Renew MDM Profile Settings
+Read Buildings
+Read Categories
+Read Computer Check-In
+Read Computer Extension Attributes
+Read Computer PreStage Enrollments
+Read Computers
+Read Departments
+Read Disk Encryption Configurations
+Read Distribution Points
+Read Dock Items
+Read iOS Configuration Profiles
+Read Local Admin Password Settings
+Read Mac Applications
+Read macOS Configuration Profiles
+Read Mobile Device Apps
+Read Mobile Device Extension Attributes
+Read Mobile Device PreStage Enrollments
+Read Mobile Devices
+Read Network Segments
+Read Onboarding Configuration
+Read Packages
+Read Patch Management Software Titles
+Read Policies
+Read Re-enrollment
+Read Restricted Software
+Read Retention Policy
+Read Scripts
+Read Sites
+Read Smart Computer Groups
+Read Smart Mobile Device Groups
+Read SMTP Server
+Read SSO Settings
+Read Static Computer Groups
+Read Static Mobile Device Groups
+Read User Extension Attributes
+Read Volume Purchasing Locations
+Read Webhooks
+```
+
+Then create an **API client**, assign the role, enable it and generate a client secret. Jamf sometimes renames privileges between versions: if a name doesn't match exactly, pick the nearest one.
 
 > A missing privilege doesn't stop the run. You can **Go Back** and fix the role, or **Proceed Anyway**, in which case sections that need the missing privileges show no data.
 

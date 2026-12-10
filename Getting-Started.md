@@ -2,8 +2,9 @@
 
 ## Requirements
 
-- **macOS 15.0 or later**
-- A **licence key**, once the 72-hour free trial ends, for anything beyond Jamf Pro settings reports. Without one, the app runs in a limited mode; see [[Licensing]].
+- **macOS 26 Tahoe or later**
+- For Jamf Pro: **Jamf Pro 11 or later**, Jamf Cloud or on-premises. Where a newer API endpoint isn't available, the app falls back to an older one
+- A **licence key** once the 7-day free trial ends. Without one, only the sample demo report is available; see [[Licensing]].
 - API credentials for whichever platform you're reporting on:
 
 | Platform | Needs |
@@ -19,7 +20,7 @@ The app ships as an installer package — there's nothing to build.
 1. Download the latest `.pkg` from **[Releases](https://github.com/MDMMagic/MDM-Reporting-Tool/releases/latest)**.
 2. Double-click it and follow the installer.
 3. Launch **MDM Reporting Tool** from `/Applications`.
-4. The 72-hour free trial starts on first launch, with everything unlocked. Activate your licence any time — see [[Licensing]].
+4. The 7-day free trial starts on first launch, with everything unlocked. Activate your licence any time — see [[Licensing]].
 
 The package is signed with a Developer ID certificate and notarised by Apple, so it installs without any Gatekeeper warnings.
 
@@ -82,7 +83,7 @@ For Jamf, the tool also preflights the account's privileges before continuing �
 
 ### 3 · Options
 
-Choose the output format, optionally turn on raw-API debug capture, and add a Microsoft Teams and/or Slack webhook to be notified when the report is ready. PDF/DOCX output and webhooks need a licence once the trial has ended.
+Choose the output format, optionally turn on raw-API debug capture, and add a Microsoft Teams and/or Slack webhook to be notified when the report is ready. These need a licence once the trial has ended.
 
 ![Output and integrations](images/06-output-integrations.png)
 
