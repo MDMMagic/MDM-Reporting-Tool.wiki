@@ -9,7 +9,7 @@ Every section is opt-in, and all are selected by default (except sections marked
 ![Select report sections](images/07-jamf-sections.png)
 
 <p align="center">
-  <img src="images/12-intune-sections.png" alt="Intune sections" width="49%">
+  <img src="images/12-intune-sections.png" alt="Intune sections (before 1.1.0)" width="49%">
   <img src="images/14-iru-sections.png" alt="Iru sections" width="49%">
 </p>
 
@@ -39,9 +39,13 @@ Listings are paged, and there's a safety limit on how many pages the app reads f
 
 ---
 
-## Jamf Pro — 72 sections
+## Jamf Pro — 75 sections
 
-### ⚙️ Settings (27)
+> **New in 1.1.0:** SSO Flow Protocols, Directory Cache Sync Status and Mass Action Logs.
+
+> With the Platform API sign-in, **API Integrations**, **API Roles** and **LAPS Settings** need an extra Pro / Classic sign-in, because the Platform API doesn't offer them. They can't be ticked until you add one. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#pro--classic-sign-in-for-the-remaining-sections).
+
+### ⚙️ Settings (29)
 
 | | | |
 |---|---|---|
@@ -54,6 +58,9 @@ Listings are paged, and there's a safety limit on how many pages the app reads f
 | Categories | Departments | Buildings |
 | Sites | Distribution Points | Network Segments |
 | Webhooks | User Extension Attributes | Disk Encryption Configurations |
+| SSO Flow Protocols | Directory Cache Sync Status | |
+
+**SSO Flow Protocols** shows which SSO protocol (SAML, OIDC or none) protects end-user enrollment, macOS Self Service and iOS Self Service+. It needs Jamf Pro 11.35 or later. **Directory Cache Sync Status** shows the state of the directory (LDAP or cloud identity provider) cache sync, when it started and its current step. It needs Jamf Pro 11.34 or later. On older servers both say they aren't available, rather than showing an error.
 
 ### 🖥️ Computers (12)
 
@@ -74,9 +81,9 @@ Listings are paged, and there's a safety limit on how many pages the app reads f
 
 ### ☁️ Jamf Platform (1)
 
-**Platform Blueprints** lists the Blueprints in your Jamf Platform environment, with their deployment status and the device groups they're scoped to. It reads the **Jamf Platform API**, not Jamf Pro, so it's only available when you've added Jamf Platform API credentials on the sign-in screen. Without them it shows **Needs Platform API credentials**. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#jamf-platform-api-optional).
+**Platform Blueprints** lists the Blueprints in your Jamf Platform environment, with their deployment status and the device groups they're scoped to. If you signed in with an Environment ID it uses the same credentials. Otherwise ticking it asks for Jamf Platform API credentials. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#platform-blueprints).
 
-### 🔒 Security (2)
+### 🔒 Security (3)
 
 **Security Compliance** checks every managed Mac's security settings in inventory and shows how many pass, fail or aren't reported for each:
 
@@ -103,6 +110,8 @@ If some inventory pages or profiles can't be fetched, the section says so, so yo
 This section is separate from the optional [[Security Audit]], which reports on Jamf's Compliance Benchmarks.
 
 **macOS Update Currency** compares the macOS versions on your managed Macs with the current macOS releases published by the [SOFA feed](https://sofafeed.macadmins.io). It shows a reference table of the latest releases, then a breakdown of your fleet by macOS version, so you can see how many Macs are behind. If the SOFA feed can't be reached, the fleet breakdown is still shown.
+
+**Mass Action Logs** lists the 100 most recent mass actions (delete, wipe, lock, unmanage): who ran each one, on what, and the outcome. It needs Jamf Pro 11.34 or later.
 
 ### 🔍 Analysis (3)
 
@@ -183,15 +192,21 @@ These aren't section checkboxes. They're chosen on their own screens after the s
 
 ---
 
-## Microsoft Intune — 23 sections
+## Microsoft Intune — 45 sections
 
-### 🏢 Tenant (8)
+> **New in 1.1.0:** Windows, Android and Linux, and nine more tenant and app sections. Before the sections, **Select Intune Platforms** lets you choose **macOS**, **iOS / iPadOS**, **Windows**, **Android** and **Linux**. Only the sections for the platforms you pick are shown and run. Tenant, Apps and Analysis sections are always available. All platforms are selected by default.
+
+### 🏢 Tenant (14)
 
 | | | |
 |---|---|---|
 | Tenant Status | Roles | Apple VPP Tokens |
 | Apple MDM Push Certificate *(coming soon)* | Enrollment Program Tokens | Enrollment Types |
-| Assignment Filters | Device Clean-up Rules | |
+| Assignment Filters | Device Clean-up Rules | Scope Tags |
+| Role Assignments | Terms and Conditions | Device Categories |
+| Notification Message Templates | Connectors & Partners | |
+
+**Tenant Status** now also counts Windows and Android devices.
 
 ### 🍎 macOS (6)
 
@@ -207,22 +222,44 @@ These aren't section checkboxes. They're chosen on their own screens after the s
 | iOS Configuration Profiles | iOS Compliance Policies |
 | iOS Apps | iOS Update Policies (deprecated) |
 
-### 📦 Apps (3)
+### 🪟 Windows (7)
+
+| | | |
+|---|---|---|
+| Windows Configuration Profiles | Windows Compliance Policies | Windows Update Policies |
+| Windows Scripts & Remediations | Windows Autopilot Profiles | Windows Apps |
+| Windows Administrative Templates (ADMX) | | |
+
+### 🤖 Android (5)
+
+| | | |
+|---|---|---|
+| Android Configuration Profiles | Android Compliance Policies | Android Apps |
+| Managed Google Play Connection | Android Enrollment Profiles | |
+
+### 🐧 Linux (2)
+
+| | |
+|---|---|
+| Linux Configuration Profiles | Linux Compliance Policies |
+
+### 📦 Apps (5)
 
 | | | |
 |---|---|---|
 | App Categories | App Protection Policies | eBooks |
+| App Configuration Policies | Policy Sets | |
 
 ### 🔍 Analysis (2)
 
 | Section | Shows |
 |---|---|
-| Unassigned Resources | macOS and iOS configuration profiles (including Settings Catalog), compliance policies, apps and shell scripts that reach no device or user: no assignments, or only exclusions. Each row links to the item in the Intune admin centre |
+| Unassigned Resources | Configuration profiles (including Settings Catalog), compliance policies, apps, scripts and other resources that reach no device or user: no assignments, or only exclusions. Covers the platforms you selected, including Windows remediations, Autopilot, update and ADMX profiles, Linux compliance policies and app configuration policies. Each row links to the item in the Intune admin centre |
 | Expiring Credentials | The Apple MDM push certificate, VPP tokens and enrolment program (ADE) tokens that expire within 60 days or have already expired, in one table, soonest first |
 
 If one of the lists can't be fetched, both sections show a warning naming what's missing, so an empty table isn't mistaken for a clean result. Microsoft Graph only returns the Apple MDM push certificate to a signed-in user, not to an app registration, so **Expiring Credentials** will usually list it as missing. Check its expiry in the Intune admin centre under **Devices → Enrollment → Apple → MDM Push Certificate**.
 
-**Unassigned Resources** leaves out items that are unassigned by design: VPP and Apple Business Manager store apps (they appear automatically when licences are bought) and the managed-app entries Intune creates for App Protection. Windows and Android objects are left out too. If Graph returns an item without its assignment data, it's listed separately as unchecked rather than called unassigned.
+**Unassigned Resources** leaves out items that are unassigned by design: VPP and Apple Business Manager store apps (they appear automatically when licences are bought) and the managed-app entries Intune creates for App Protection, and Microsoft's built-in Windows remediations. Platforms you didn't select are left out. If Graph returns an item without its assignment data, it's listed separately as unchecked rather than called unassigned.
 
 **Other Intune changes worth knowing:**
 
@@ -239,14 +276,16 @@ If one of the lists can't be fetched, both sections show a warning naming what's
 
 ---
 
-## Iru — 15 sections
+## Iru — 17 sections
 
-### 🏢 Tenant (5)
+> **New in 1.1.0:** Licensing and Audit Log (Recent Events).
+
+### 🏢 Tenant (6)
 
 | | | |
 |---|---|---|
 | Integrations | Automated Device Enrollment Tokens | Directory Users |
-| Self Service Categories | Tags | |
+| Self Service Categories | Licensing | Tags |
 
 ### 📚 Library (7)
 
@@ -260,15 +299,19 @@ If one of the lists can't be fetched, both sections show a warning naming what's
 
 - Devices
 
-### 🛡️ Security (2)
+### 🛡️ Security (3)
 
-| | |
-|---|---|
-| Threat Detections | Vulnerabilities |
+| | | |
+|---|---|---|
+| Threat Detections | Vulnerabilities | Audit Log (Recent Events) |
 
 **Threat Detections** includes threats that haven't been quarantined, since they're the ones that still need action. They're listed first, then quarantined, then released, newest first within each.
 
 **Vulnerabilities** needs the Vulnerability Management add-on in your Iru plan. Without it, the section says so instead of showing an error.
+
+**Audit Log (Recent Events)** lists the most recent audit events: when, the action, who did it, and what it changed. The log can be very long, so the report shows a recent window and says when older events exist.
+
+**Licensing** (Tenant) shows your plan type, device limits and current device counts, and flags a tenant that's over its licence.
 
 **Other Iru changes worth knowing:**
 
@@ -277,3 +320,89 @@ If one of the lists can't be fetched, both sections show a warning naming what's
 - **Devices** shows Lost Mode from its own status, separately from whether the device is reported missing.
 - Missing values show as a dash, never `<null>` or a false ✗.
 - Dates are shown as `dd/MM/yyyy @ HH:mm` in the Mac's local time zone.
+- **Integrations** and **Auto Apps**: the Iru API has no list for these on some tenants. The sections now say so, instead of calling the feature unavailable. Auto Apps assigned to a blueprint still appear under **Library Items**, and ADE tokens have their own section.
+
+---
+
+## Fleet — 26 sections
+
+*New in 1.1.0.* See [[Connecting to Fleet]]. Before the sections, **Select Fleet Platforms** narrows the report to the platforms you choose.
+
+### 🏢 Instance (7)
+
+| | | |
+|---|---|---|
+| Server Information | Authentication & SSO | Email, Webhooks & Integrations |
+| Fleets (Teams) | Users & Invites | Audit Log |
+| Certificate Authorities | | |
+
+### 💻 Devices (5)
+
+| | | |
+|---|---|---|
+| Fleet Overview | Hosts | Host Health Analysis |
+| Labels | OS Versions | |
+
+### 📋 Policies & Management (7)
+
+| | | |
+|---|---|---|
+| Policies | Policy Health | Reports (Queries) |
+| Scripts | Configuration Profiles | Custom Variables & Host Vitals |
+| Recent MDM Commands | | |
+
+### 🔐 MDM & Enrollment (3)
+
+| | | |
+|---|---|---|
+| MDM Tokens & Certificates | MDM & OS Update Settings | Setup Experience |
+
+### 📦 Software (4)
+
+| | |
+|---|---|
+| Software | Vulnerable Software |
+| Vulnerabilities (CVEs) | Software Deployment |
+
+Things worth knowing:
+
+- **Host Health Analysis** and **Policy Health** are derived: hosts that need attention and why, and policies that aren't doing their job.
+- **MDM Tokens & Certificates** highlights renewal dates, because a lapsed APNs certificate or Apple Business token silently stops enrollment and management.
+- **Audit Log** shows the most recent 500 events. Tokens, secrets and raw payloads are left out.
+- **Software** and **Vulnerabilities (CVEs)** show the 1,000 most widespread items, and say so if there are more.
+- **Recent MDM Commands** samples the most recently seen MDM-enrolled hosts, because Fleet only lists MDM commands per host.
+- **Custom Variables & Host Vitals** lists names only, never values.
+- Webhook URLs show only the host, because the path or query often carries a secret.
+- Scripts, policies, reports and profiles are listed for the whole server and for each fleet (team), with where each applies. Older Fleet servers that call fleets "teams" are supported.
+- **Server Information**, **Authentication & SSO**, **Email, Webhooks & Integrations** and **MDM & OS Update Settings** need an admin API user. See [[Connecting to Fleet]].
+
+---
+
+## Jamf School — 14 sections
+
+*New in 1.1.0.* See [[Connecting to Jamf School]].
+
+### 🏫 Instance (3)
+
+| | | |
+|---|---|---|
+| Locations | Automated Device Enrollment | iBeacons |
+
+### 📱 Devices (5)
+
+| | | |
+|---|---|---|
+| Device Overview | Devices | Device Health Analysis |
+| OS Versions | Device Groups | |
+
+### 🧑‍🏫 Users & Classes (3)
+
+| | | |
+|---|---|---|
+| Users | User Groups | Classes |
+
+### 📦 Apps & Profiles (3)
+
+| | | |
+|---|---|---|
+| Apps | Installed Apps | Configuration Profiles |

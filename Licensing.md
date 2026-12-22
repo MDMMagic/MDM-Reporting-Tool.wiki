@@ -1,6 +1,6 @@
 # Licensing
 
-Every new install starts with a **7-day free trial** with every feature unlocked. When the trial ends, the app goes into **demo mode**: you can still open the sample demo report, but connecting to Jamf Pro, Intune or Iru needs a licence.
+Every new install starts with a **7-day free trial** with every feature unlocked. When the trial ends, the app goes into **demo mode**: you can still make the sample demo reports, but connecting to any platform needs a licence.
 
 <p align="center">
   <img src="images/24-license.png" alt="Licence" width="450">
@@ -30,7 +30,7 @@ The badge in the app header shows where you stand:
 | Badge | Meaning |
 |---|---|
 | **TRIAL · 6d 23h** | Free trial, with the time remaining. Everything is unlocked |
-| **DEMO** | The trial has ended and no licence is active. Only the demo report is available |
+| **DEMO** | The trial has ended and no licence is active. Only the demo reports are available |
 | **Licensed** | A licence is active on this Mac. Everything is unlocked |
 
 During the trial, the MDM selection screen shows *"Free trial — … remaining. Enter a License Key to keep full access."* After it ends, it shows *"Demo mode — free trial has ended. Enter a License Key to unlock all platforms"*. Clicking the header badge opens the licence window.
@@ -41,11 +41,10 @@ The trial is recorded in the Keychain. Deleting and reinstalling the app doesn't
 
 | Feature | Demo mode (trial ended, no licence) | Trial or licensed |
 |---|---|---|
-| **Try Demo Report**: the sample *ACME Corporation* report, with no connection or credentials | ✅ | ✅ |
+| **Try a Demo Report**: the sample *ACME Corporation* report for any platform, with no connection or credentials | ✅ | ✅ |
 | **Jamf Pro** reports, including the **Settings** sections | — | ✅ |
 | Jamf **Computers**, **Mobile Devices**, **Security**, **Analysis** and **Unused** sections | — | ✅ |
-| **Microsoft Intune** and **Iru** | — | ✅ |
-| Jamf **API Client** authentication (username/password always works) | — | ✅ |
+| **Jamf School**, **Microsoft Intune**, **Iru** and **Fleet** | — | ✅ |
 | **[[Security Audit]]** | — | ✅ |
 | **[[Application Version Check]]** | — | ✅ |
 | **PDF / DOCX** export | — | ✅ |
@@ -53,7 +52,7 @@ The trial is recorded in the Keychain. Deleting and reinstalling the app doesn't
 | **Save to Keychain** | — | ✅ |
 | **Automated reports** (agents) | — | ✅ |
 
-In demo mode, choosing Jamf Pro, Intune or Iru opens the licence window instead. Your saved servers, credentials, agents and preferences are kept, and work again as soon as you activate a licence.
+In demo mode, every platform shows **Requires License**, and choosing one opens the licence window instead. Your saved servers, credentials, agents and preferences are kept, and work again as soon as you activate a licence.
 
 Locked options are greyed out and show a padlock with **Licensed Only**. Clicking it opens the licence window. If the trial ends while one of these options is switched on, it's switched off for you. This is checked again just before a report starts, so a trial that runs out mid-way through the wizard can't produce a licensed report. Anything that was skipped for this reason is listed on the completion screen.
 

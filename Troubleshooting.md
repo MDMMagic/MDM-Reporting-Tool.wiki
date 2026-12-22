@@ -40,7 +40,7 @@ Every API response is written to a `debug-<timestamp>` folder in the app's Appli
 |---|---|
 | **Auth fails at step 2** | Wrong URL/subdomain, expired secret, or a disabled account. The error names which. For Iru, an HTTP 401/403 means the token or the subdomain is wrong. |
 | **Jamf preflight says "Couldn't Verify Permissions"** | The app couldn't read the account's privileges (a network error, or the account can't read user accounts or API roles). You can continue, but check the role — see [[Connecting to Jamf Pro]]. |
-| **"API Client authentication requires a license"** | A saved API Client profile was chosen without a licence. Activate one, or use Username & Password. See [[Licensing]]. |
+| **"Platform API authentication requires a license"** or **"API Client sign-in needs a licence"** | Client-credential sign-ins need a licence once the trial has ended. Activate one. See [[Licensing]]. |
 | **A Jamf section is empty or partial** | A missing read privilege. Re-run the preflight — see [[Connecting to Jamf Pro]]. |
 | **"Incomplete data" banner at the top of the report** | A listing was longer than the page safety limit, or couldn't be read in full. The banner names each one. See [Report Sections](Report-Sections#incomplete-data). |
 | **"Some data may be incomplete" on the completion screen** | Something couldn't be fetched, a webhook failed, or licence-only options were skipped. The box lists what happened. |
@@ -56,8 +56,11 @@ Every API response is written to a `debug-<timestamp>` folder in the app's Appli
 | **App version check matches the wrong app** | The name matched more than one app. Click **Check Versions** and choose the right one when asked, or use a more specific name. |
 | **"Some data could not be fetched" warning above Unused sections** | One or more Jamf lists failed to load (a network error or missing privilege). The warning names them. Results in the Unused group may be incomplete, so don't treat an empty table as clean. |
 | **"Couldn't fetch" warning in an Intune Analysis section** | A Graph list failed to load, usually a missing permission. The results shown are incomplete. |
-| **Jamf Pro, Intune and Iru are locked, and only the demo report works** | The 7-day trial has ended and the app is in demo mode. Activate a licence. See [[Licensing]]. |
-| **Platform Blueprints says it needs Platform API credentials** | Add Jamf Platform API credentials on the Jamf Pro sign-in screen. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#jamf-platform-api-optional). |
+| **Every platform is locked, and only the demo reports work** | The 7-day trial has ended and the app is in demo mode. Activate a licence. See [[Licensing]]. |
+| **Platform Blueprints says it needs Platform API credentials** | Sign in with **Scope: Environment ID**, or enter Jamf Platform API credentials when ticking Platform Blueprints asks for them. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#platform-blueprints). |
+| **Jamf Pro sign-in fails with HTTP 403** | The **Scope** (Environment ID or Tenant ID) or the **Region** doesn't match how the integration was created in Jamf Account. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#the-sign-in-screen). |
+| **API Integrations, API Roles or LAPS Settings can't be ticked** | The Platform API doesn't offer them. Add a Pro / Classic sign-in with **Add Pro / Classic** on the Sections screen. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#pro--classic-sign-in-for-the-remaining-sections). |
+| **A Fleet section says it's admin only** | Fleet only returns its server configuration to admin users. Use an admin API-only user. See [[Connecting to Fleet]]. |
 | **Teams notification failed** | Check the webhook URL starts with `https://`. Both Teams Workflows (Power Automate) and older connector URLs work. See [Notifications](The-HTML-Report#notifications). |
 | **Scheduled agent didn't run** | Agents only run while the app is open. Closing the window is fine; quitting isn't. See [[Automated Reports]]. |
 | **Agent failed: "A valid licence is required…"** | Agents need an active licence. See [[Licensing]]. |

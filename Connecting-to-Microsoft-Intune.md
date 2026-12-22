@@ -34,8 +34,11 @@ Grant these as **application** permissions on the app registration, with admin c
 | `DeviceManagementManagedDevices.Read.All` | Managed device inventory and enrolment data |
 | `DeviceManagementApps.Read.All` | Apps, app categories, app protection policies, eBooks, VPP tokens |
 | `Group.Read.All` | Resolving group names in assignment columns — without it, assignments show as bare GUIDs |
+| `DeviceManagementRBAC.Read.All` | Roles, role assignments and scope tags |
+| `DeviceManagementServiceConfig.Read.All` | Enrollment types and restrictions, Autopilot, terms and conditions, connectors |
+| `Organization.Read.All` | Tenant details |
 
-The tool requests the `https://graph.microsoft.com/.default` scope, so it gets exactly the application permissions consented on the registration and nothing more. All four are read-only.
+The tool requests the `https://graph.microsoft.com/.default` scope, so it gets exactly the application permissions consented on the registration and nothing more. All of them are read-only.
 
 ### Group names
 
@@ -45,8 +48,16 @@ If neither works, the affected sections say that group names couldn't be loaded 
 
 **Test & Continue** performs a real token request and a live call before moving on.
 
+### Permission check
+
+*New in 1.1.0.* After signing in, the app checks each permission above with one small read-only request, plus the beta Graph endpoints used for scripts, Autopilot and update profiles, and shows what's granted and what's missing. A missing permission doesn't stop the run: **Proceed Anyway** continues, and the sections that need it show no data.
+
+## Choosing platforms
+
+*New in 1.1.0.* After the Options step, **Select Intune Platforms** lets you choose **macOS**, **iOS / iPadOS**, **Windows**, **Android** and **Linux**. Only the sections for those platforms are shown and run. Tenant, Apps and Analysis sections are always available. See [Report Sections](Report-Sections#microsoft-intune--45-sections).
+
 Long runs refresh the Graph token before it expires. Throttled requests (HTTP 429) and brief outages (503, 504) are retried up to three times, honouring `Retry-After` up to 30 seconds. Paged listings are followed up to 100 pages, and only to Microsoft Graph over HTTPS. If a listing is longer than that, the report says it's incomplete.
 
 ## Next
 
-- [[Report Sections]] — the 23 Intune sections
+- [[Report Sections]] — the 45 Intune sections

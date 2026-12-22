@@ -71,7 +71,7 @@ It's the write-up that goes with the data: the HTML report is what the environme
 
 ## Notifications
 
-If you added a Teams or Slack webhook on the **Options** step, the app posts a summary on completion for Jamf Pro, Intune and Iru runs: the report title, instance, platform version, and counts of sections and API calls. Jamf Pro summaries also include policies, profiles and unused items. The report itself isn't sent. Useful for a change-management channel, and the same webhooks are available per-agent in [[Automated Reports]].
+If you added a Teams or Slack webhook on the **Options** step, the app posts a summary on completion for every platform's runs: the report title, instance, platform version, and counts of sections and API calls. Jamf Pro summaries also include policies, profiles and unused items. The report itself isn't sent. Useful for a change-management channel, and the same webhooks are available per-agent in [[Automated Reports]].
 
 | Webhook | Format |
 |---|---|

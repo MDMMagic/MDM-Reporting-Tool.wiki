@@ -23,13 +23,13 @@ Agents generate and deliver reports on a schedule.
 | Field | Notes |
 |---|---|
 | **Name** | Also used for the default output folder name |
-| **MDM** | Jamf Pro, Microsoft Intune, or Iru |
+| **MDM** | Jamf Pro, Jamf School, Microsoft Intune, Iru or Fleet. For Intune and Fleet, also the device platforms to cover (all by default) |
 | **Output** | HTML Only, HTML + PDF, or HTML + DOCX |
 | **Debug Mode** | Saves raw API responses in a `debug-<timestamp>` folder in the app's Application Support folder, not next to the report. See [[Troubleshooting]] |
 
 ### Credentials
 
-By default the agent uses the credentials saved in the app's Keychain for that platform. For Jamf Pro you can instead pick a [saved server profile](Connecting-to-Jamf-Pro#saved-servers) from the **Server** list, which shows each profile's display name. Turn on **Use agent-specific credentials** to give the agent its own credential set, stored separately in the Keychain.
+By default the agent uses the credentials saved in the app's Keychain for that platform. For Jamf Pro you can instead pick a [saved server profile](Connecting-to-Jamf-Pro#saved-servers) from the **Server** list, which shows each profile's display name. Turn on **Use agent-specific credentials** to give the agent its own credential set, stored separately in the Keychain. For Jamf Pro this can be a Platform API sign-in, with its region, scope and Environment or Tenant ID.
 
 This matters: an unattended run shouldn't depend on whatever happens to be typed into the app at the time.
 
@@ -37,9 +37,11 @@ This matters: an unattended run shouldn't depend on whatever happens to be typed
 
 | MDM | What's tested |
 |---|---|
-| **Jamf Pro** | Signs in and checks the 19 required privileges. If they can't be read, it says it couldn't verify them |
+| **Jamf Pro** | Signs in and checks the required privileges. If they can't be read, it says it couldn't verify them. With a Platform API sign-in it confirms the connection; sections the integration can't read say so in the report |
+| **Jamf School** | Connects, then reads devices, to prove the API key can read data |
 | **Microsoft Intune** | Gets a token, then reads a device configuration, to prove the Graph permissions work |
 | **Iru** | Connects, then reads a device, to prove the token can read data |
+| **Fleet** | Connects, then reads hosts, to prove the API user's role can read data |
 
 If the saved server an agent uses is deleted, the agent shows **Missing saved server** with a warning, and it can't be saved or run until you choose another server. It never falls back to the app's own credentials, because that could send another customer's data to this agent's recipients. Deleting a saved server, or clicking **Clear Saved** on a sign-in screen, warns you first and names the agents that will be affected.
 

@@ -5,8 +5,10 @@
 **Setup**
 - [[Getting Started]]
 - [[Connecting to Jamf Pro]]
+- [[Connecting to Jamf School]]
 - [[Connecting to Microsoft Intune]]
 - [[Connecting to Iru]]
+- [[Connecting to Fleet]]
 
 **Reporting**
 - [[Report Sections]]

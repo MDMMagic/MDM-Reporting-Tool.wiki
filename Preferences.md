@@ -15,7 +15,7 @@ Opened from the gear icon in the app chrome.
 | **Report Logo** | `pref.customLogoData` | Your own logo in the report **sidebar**, on every report. **Reset to Default** restores the MDM Magic mark. It's no longer used in the top banner. PNG, JPEG, GIF or TIFF up to 20 MB, scaled down to 512 pixels |
 | **Report Title** | `pref.reportTitle` | Blank uses the default title |
 | **Report Footer** | `pref.footerText` | Blank uses the default footer text |
-| **Save path** | `pref.savePath`, `pref.saveBookmark` | Where Jamf Pro, Intune and Iru reports land; see [Where reports are saved](Getting-Started#where-reports-are-saved). Agents have their own save folder. The app keeps permission to write to the folder you choose after it restarts. **Reset** goes back to the default, `~/Desktop` |
+| **Save path** | `pref.savePath`, `pref.saveBookmark` | Where reports land; see [Where reports are saved](Getting-Started#where-reports-are-saved). Agents have their own save folder. The app keeps permission to write to the folder you choose after it restarts. **Reset** goes back to the default, `~/Desktop` |
 
 Title and footer can also be overridden for a single run from the **Customise Report** panel on the sections step, without changing the saved default.
 

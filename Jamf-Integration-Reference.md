@@ -6,22 +6,22 @@ How MDM Reporting Tool works with Jamf: which APIs and endpoints it reads, the p
 
 | | |
 |---|---|
-| **Jamf products** | Jamf Pro (Jamf Cloud and on-premises). The Jamf Platform API, optionally, for the Platform Blueprints section. Jamf School isn't used |
-| **APIs** | Jamf Pro API (`/api`), Classic API (`/JSSResource`, JSON), Jamf Platform API (`https://{region}.api.jamfcloud.com`) |
+| **Jamf products** | Jamf Pro, read through the Jamf Platform API. Jamf School is reported on separately, with its own API (see [[Connecting to Jamf School]]); this page covers Jamf Pro only |
+| **APIs** | The Jamf Platform API gateway (`https://{region}.api.jamfcloud.com`), which serves the Jamf Pro API under `/pro` and the Classic API under `/proclassic`, plus Blueprints. The Jamf Pro server's own Jamf Pro API (`/api`) and Classic API (`/JSSResource`, JSON), only with a Pro / Classic sign-in |
 | **Access** | **Read-only.** Apart from getting, keeping alive and invalidating its own token, every request is a `GET`. The app can't change anything in Jamf Pro |
-| **Authentication** | Jamf Pro API client (client credentials, recommended) or a Jamf Pro user account (basic auth to get a bearer token). A Jamf Platform API client for Platform Blueprints |
+| **Authentication** | *Changed in 1.1.0.* A Jamf Account API integration (client credentials) for the Platform API, with an `X-Environment-Id` or `X-Tenant-Id` header on every request. Optionally a Jamf Pro API client or user account (a Pro / Classic sign-in) for API Integrations, API Roles and LAPS Settings, which the Platform API doesn't offer |
 | **Installed on Jamf Pro** | Nothing. No plug-ins, scripts, extension attributes or webhooks |
 | **Runs** | When someone generates a report, or on an [automated report](Automated-Reports) schedule they set (at most hourly) |
 | **Data** | Kept on the Mac that runs the report. Nothing is sent to MDM Magic. See the [[Security FAQ]] |
 
 ## User-Agent
 
-Every request to Jamf Pro and to the Jamf Platform API carries the User-Agent `MDM-Reporting-Tool/<version>`, for example `MDM-Reporting-Tool/1.0.6`. Use it to find the app's traffic in Jamf Pro access logs, proxy logs or a web application firewall.
+Every request to Jamf Pro and to the Jamf Platform API carries the User-Agent `MDM-Reporting-Tool/<version>`, for example `MDM-Reporting-Tool/1.1.0`. Use it to find the app's traffic in Jamf Pro access logs, proxy logs or a web application firewall.
 
 ## Load on Jamf Pro
 
 The app follows Jamf's API scalability best practices:
-- **One token per run.** It signs in once, keeps the token alive during long runs (`/api/v1/auth/keep-alive`) and invalidates it when the run finishes.
+- **One token per run.** It signs in once, keeps the token alive during long runs (`/api/v1/auth/keep-alive`) and invalidates it when the run finishes. Platform API tokens last 15 minutes, can't be refreshed or invalidated, and are requested again shortly before they expire.
 - **Paged lists.** Lists and inventory are read in pages, with the `section` parameter on inventory requests so only the parts of each record a section needs are returned. Each listing stops at a safety limit of 500 pages.
 - **Few requests at once.** Inventory pages are read at most 4 at a time.
 - **Back-off on busy servers.** HTTP 429, 503 and 504 responses are retried up to three times, waiting as long as the server's `Retry-After` header asks, up to 30 seconds.
@@ -34,9 +34,13 @@ All requests are `GET` unless marked otherwise.
 
 ### Sign-in
 
+Platform API requests go to `https://{region}.api.jamfcloud.com`, with Jamf Pro API paths under `/pro` and Classic API paths under `/proclassic`. The endpoints below are listed as they are on the Jamf Pro server.
+
 | Method | Endpoint |
 |---|---|
-| POST | `/api/oauth/token` (API client) or `/api/v1/auth/token` (user account) |
+| POST | Platform API: `/auth/token` on the regional gateway (client credentials) |
+| GET | Platform API: one small read per capability at sign-in, to check permissions. See [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#platform-api) |
+| POST | Pro / Classic: `/api/oauth/token` (API client) or `/api/v1/auth/token` (user account) |
 | POST | `/api/v1/auth/keep-alive`, `/api/v1/auth/invalidate-token` |
 | GET | `/api/v1/api-integrations`, `/api/v1/api-roles` (API client: reading its own privileges), `/api/v1/accounts` and `/JSSResource/accounts/userid/{id}` (user account: reading its own privileges) |
 
@@ -49,6 +53,7 @@ All requests are `GET` unless marked otherwise.
 | `/api/v1/buildings`, `/api/v1/categories`, `/api/v1/departments`, `/api/v1/sites`, `/api/v1/volume-purchasing-locations`, `/api/v1/distribution-points` | Organisational data and infrastructure |
 | `/api/v3/check-in`, `/api/v1/device-communication-settings`, `/api/v1/reenrollment`, `/api/v1/onboarding`, `/api/v1/log-flushing` | Management settings |
 | `/api/v2/smtp-server`, `/api/v3/sso`, `/api/v1/sso/failover`, `/api/v2/local-admin-password/settings` | SMTP, SSO and LAPS settings |
+| `/api/v1/sso-flow-protocols`, `/api/v1/directory-cache/sync-status`, `/api/v1/action-logs` | SSO Flow Protocols, Directory Cache Sync Status, Mass Action Logs (new in 1.1.0) |
 | `/api/v1/computer-extension-attributes`, `/api/v1/mobile-device-extension-attributes` | Extension attributes |
 | `/api/v1/policies`, `/api/v1/packages`, `/api/v1/scripts` | Policies, packages and scripts |
 | `/api/v3/computer-groups/smart-groups`, `/api/v3/computer-groups/static-groups` (and `/{id}`) | Computer groups |
@@ -76,12 +81,12 @@ All requests are `GET` unless marked otherwise.
 
 | Method | Endpoint |
 |---|---|
-| POST | `/auth/token` (client credentials; every request also sends `X-Environment-Id`) |
+| POST | `/auth/token` (client credentials; every request also sends `X-Environment-Id`). With an Environment ID sign-in, the main sign-in's token is used |
 | GET | `/blueprints/v1/blueprints`, `/blueprints/v1/blueprints/{id}`, `/device-groups/v1/device-groups` |
 
 ## Privileges by section
 
-All privileges are **Read** privileges. Sections that need no privilege work for any account that can sign in. A combined list to paste into an API role is on [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#a-read-only-api-role-for-every-section).
+All privileges are **Read** privileges. Sections that need no privilege work for any account that can sign in. A combined list to paste into an API role is on [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#a-read-only-api-role-for-a-pro--classic-sign-in).
 
 ### ⚙️ Settings
 
@@ -95,10 +100,10 @@ All privileges are **Read** privileges. Sections that need no privilege work for
 | Onboarding Status | Read Onboarding Configuration |
 | Log Flushing Settings | Read Retention Policy |
 | Accounts | Read Accounts |
-| API Integrations / API Roles | Read API Integrations / Read API Roles |
+| API Integrations / API Roles | Read API Integrations / Read API Roles. Needs a Pro / Classic sign-in |
 | SSO Settings, SSO Failover Settings | Read SSO Settings |
 | SMTP Server Settings | Read SMTP Server |
-| LAPS Settings | Read Local Admin Password Settings |
+| LAPS Settings | Read Local Admin Password Settings. Needs a Pro / Classic sign-in |
 | Volume Purchasing Locations | Read Volume Purchasing Locations |
 | Categories, Departments, Buildings, Sites | Read Categories, Read Departments, Read Buildings, Read Sites |
 | Distribution Points | Read Distribution Points |
@@ -106,6 +111,8 @@ All privileges are **Read** privileges. Sections that need no privilege work for
 | Webhooks | Read Webhooks |
 | User Extension Attributes | Read User Extension Attributes |
 | Disk Encryption Configurations | Read Disk Encryption Configurations |
+| SSO Flow Protocols | Read SSO Settings. Jamf Pro 11.35 or later |
+| Directory Cache Sync Status | A read privilege for directory cache sync. Jamf Pro 11.34 or later |
 
 ### 🖥️ Computers
 
@@ -140,6 +147,7 @@ All privileges are **Read** privileges. Sections that need no privilege work for
 | Platform Blueprints | A Jamf Platform API client with read access to Blueprints and device groups. No Jamf Pro privilege |
 | Security Compliance | Read Computers, Read macOS Configuration Profiles, Read Computer PreStage Enrollments |
 | macOS Update Currency | Read Computers |
+| Mass Action Logs | A read privilege for action logs. Jamf Pro 11.34 or later |
 | Analysis sections | Read Policies, Read macOS Configuration Profiles, Read Scripts, Read Packages, Read Smart and Static Computer Groups |
 | Unused sections | Read access to everything each section checks against: policies, macOS and iOS configuration profiles, scripts, packages, smart and static computer and mobile device groups, advanced computer and mobile device searches, Mac and mobile device apps, dock items, restricted software, computer and mobile device extension attributes, buildings, departments, categories, network segments and PreStages, plus Read Computers for building and department assignments |
 | [[Application Version Check]] | Read Computers |

@@ -12,7 +12,7 @@ MDM Reporting Tool is made and supported by [MDM Magic](https://mdmmagic.au).
 
 ## Before you get in touch
 
-Many problems are covered in [[Troubleshooting]]. A missing privilege is the most common reason for an empty section: see [Connecting to Jamf Pro](Connecting-to-Jamf-Pro#required-privileges), [[Connecting to Microsoft Intune]] or [[Connecting to Iru]].
+Many problems are covered in [[Troubleshooting]]. A missing privilege is the most common reason for an empty section: see the Connecting page for your platform: [Jamf Pro](Connecting-to-Jamf-Pro#permission-check), [[Connecting to Jamf School]], [[Connecting to Microsoft Intune]], [[Connecting to Iru]] or [[Connecting to Fleet]].
 
 ## What to include
 
@@ -25,4 +25,4 @@ Please don't send passwords, client secrets, API tokens or licence keys.
 
 ## Questions about your MDM
 
-MDM Magic supports the MDM Reporting Tool itself. For questions about Jamf Pro, Microsoft Intune or Iru, contact the vendor's support.
+MDM Magic supports the MDM Reporting Tool itself. For questions about Jamf Pro, Jamf School, Microsoft Intune, Iru or Fleet, contact the vendor's support.

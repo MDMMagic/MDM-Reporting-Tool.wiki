@@ -19,7 +19,7 @@ Answers to the questions security teams usually ask when approving MDM Reporting
 
 ### Does the app use TLS, and which version?
 
-Yes. All connections to Jamf Pro, Microsoft Graph / Entra ID and Iru use Apple's standard networking stack (`URLSession`) with **App Transport Security (ATS)** enabled and no exceptions configured.
+Yes. All connections to Jamf Pro and the Jamf Platform API, Jamf School, Microsoft Graph / Entra ID, Iru and Fleet use Apple's standard networking stack (`URLSession`) with **App Transport Security (ATS)** enabled and no exceptions configured.
 
 - Only HTTPS is allowed; plain HTTP is blocked. A Jamf Pro URL entered with `http://` is changed to `https://` before anything is sent.
 - **TLS 1.2 is the minimum**, and **TLS 1.3 is used wherever the server supports it** (Jamf Cloud, Microsoft Graph and Iru all do).
@@ -31,7 +31,7 @@ Email for scheduled reports is sent over SMTP with **TLS always required** (STAR
 
 | What | How it's protected |
 |---|---|
-| **Credentials** — Jamf username/password or API client secret, Intune client secret, Iru API token | Saved only if the user ticks **Save to Keychain** (off by default). Stored in the macOS login Keychain, encrypted, readable only by this app, and never synced to iCloud or other devices. They're protected by the login keychain's lock. |
+| **Credentials** — Jamf Platform API client secret, Jamf username/password or API client secret, Jamf School API key, Intune client secret, Iru API token, Fleet API token | Saved only if the user ticks **Save to Keychain** (off by default). Stored in the macOS login Keychain, encrypted, readable only by this app, and never synced to iCloud or other devices. They're protected by the login keychain's lock. |
 | **Scheduled report secrets** — webhook URLs, SMTP passwords, upload auth headers, agent-specific credentials | Always stored in the Keychain, never in the app's preferences. Older plain-text copies are moved into the Keychain automatically on first launch of 1.0.2. |
 | **Report files** — HTML, PDF, DOCX | Written as normal files and not encrypted by the app. They rely on **FileVault** full-disk encryption. Secrets found in profiles and scripts are redacted before they're written. See [Report Sections](Report-Sections#secrets-are-redacted). |
 | **Data pulled from the MDM APIs** | Held in memory only while the report is being built. |
@@ -40,7 +40,7 @@ Email for scheduled reports is sent over SMTP with **TLS always required** (STAR
 
 Only on the Mac running the app.
 
-- **Reports** go to the folder the user chooses, or by default the Desktop (falling back to a `JamfReport` folder in Documents). This applies to Jamf Pro, Intune and Iru reports.
+- **Reports** go to the folder the user chooses, or by default the Desktop (falling back to a `JamfReport` folder in Documents). This applies to every platform's reports.
 - **App settings** and the list of saved Jamf servers (URL, display name and username / client ID — no secrets) are kept in the app's preferences.
 - **Activity log** — `logs.json` in the app's Application Support folder, capped at 2,000 entries. It records server URLs, API endpoint names and short error messages. It never records passwords, secrets or tokens: each message is length-capped, and anything that looks like a bearer token, password or client secret is replaced with `[REDACTED]` before it's stored.
 
@@ -58,7 +58,7 @@ The app does make a few outbound connections:
 - Requests are rate-limited.
 - Versions released before September 2026 sent the Mac's serial number instead. The first time an updated version runs, it replaces the serial with a random ID on the licence server, so the serial is no longer stored.
 
-**Jamf Platform API** — only if you add Jamf Platform API credentials for the Platform Blueprints section: `us.api.jamfcloud.com`, `eu.api.jamfcloud.com` or `apac.api.jamfcloud.com`. Read-only.
+**Jamf Platform API** — the main Jamf Pro sign-in since 1.1.0: `us.api.jamfcloud.com`, `eu.api.jamfcloud.com` or `apac.api.jamfcloud.com`, whichever region you choose. Read-only.
 
 **Public reference lookups** — download public data only:
 - Apple's software update catalog, for current XProtect versions.
@@ -72,9 +72,9 @@ The app does make a few outbound connections:
 
 ### What level of access does the app need?
 
-The app is **read-only**. Every request it sends to an MDM reads data, apart from the requests that obtain, refresh or invalidate its own session token. It cannot change anything in Jamf Pro, Intune or Iru.
+The app is **read-only**. Every request it sends to an MDM reads data, apart from the requests that obtain, refresh or invalidate its own session token. It cannot change anything in any MDM.
 
-**Jamf Pro** — read-only privileges. The app checks the 18 core ones at sign-in and warns if any are missing. The full list, by section, is in the [[Jamf Integration Reference]]. An **API Client with a dedicated read-only API Role** is recommended over username/password.
+**Jamf Pro** — read-only access. With the Platform API sign-in, the app checks 32 read capabilities at sign-in; with a Pro / Classic sign-in, the 18 core privileges. It warns if any are missing. The full list, by section, is in the [[Jamf Integration Reference]]. For the optional Pro / Classic sign-in, an **API Client with a dedicated read-only API Role** is recommended over username/password.
 
 <details>
 <summary>Full list of Jamf Pro privileges</summary>
@@ -110,6 +110,12 @@ The app is **read-only**. Every request it sends to an MDM reads data, apart fro
 
 **Iru** — an API token. Because the app only reads, the token can be scoped to read-only.
 
+**Jamf School** — a Network ID and an API key with read access.
+
+**Fleet** — an API token. An API-only user with the **Observer** role is enough for most sections; four need an admin. See [[Connecting to Fleet]].
+
+Every platform checks what its credentials can read at sign-in and shows anything missing.
+
 **On the Mac**
 - Runs as a standard user; no admin rights needed.
 - Built with the **App Sandbox** and **Hardened Runtime**.
@@ -137,6 +143,8 @@ With debug mode off (the default):
 
 During long runs the token is refreshed shortly before it expires. It is never written to disk or to any log.
 
+**Jamf Platform API** — the gateway has no way to invalidate a token. Its tokens are kept in memory only and expire after 15 minutes.
+
 **Intune** — the Entra access token is kept in memory only and expires on its own (normally about 60–90 minutes). Entra doesn't provide a way for a client to revoke these tokens.
 
 **Iru** — uses a long-lived API token created in the Iru console. It's only stored if **Save to Keychain** is ticked, and can be revoked or rotated in Iru at any time.
@@ -162,7 +170,7 @@ Neither option saves credentials or tokens, including the responses to sign-in r
 
 ### Recommended controls
 
-- Use a **dedicated, read-only** Jamf API client / Entra app registration / Iru token for the tool.
+- Use a **dedicated, read-only** Jamf API integration / Entra app registration / Iru, Fleet or Jamf School token for the tool.
 - **Rotate** its secrets on a regular schedule.
 - Require **FileVault** on any Mac that runs the tool.
 - Save reports to an **approved, access-controlled** location.

@@ -41,6 +41,10 @@ The tool verifies the token against a cheap authenticated endpoint before contin
 | **HTTP 401** | Iru rejected the API token. Check the token and the tenant subdomain |
 | **HTTP 403** | The token isn't allowed to read this data. Check its permissions in **Iru Settings → Access → API Token** |
 
+### Permission check
+
+*New in 1.1.0.* Iru API tokens are scoped per endpoint, so after signing in the app checks each area the report reads with one small read-only request: devices, blueprints, custom apps, custom profiles, custom scripts, users, tags, Self Service categories, Automated Device Enrollment, vulnerability management, threat details, the audit log and licensing. It shows what's granted and what's missing. A missing permission doesn't stop the run: **Proceed Anyway** continues, and the sections that need it show no data.
+
 All Iru endpoints used are read-only. Paginated responses are followed automatically, up to 100 pages, and only ever on your tenant's own API host, so the token is never sent anywhere else. Throttled requests (HTTP 429) and brief outages (503, 504) are retried up to three times.
 
 ## Features your plan doesn't include
@@ -49,4 +53,4 @@ Some sections read Iru features that depend on your plan or add-ons, such as Thr
 
 ## Next
 
-- [[Report Sections]] — the 15 Iru sections
+- [[Report Sections]] — the 17 Iru sections

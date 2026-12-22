@@ -9,9 +9,11 @@
 
 | Platform | Needs |
 |---|---|
-| Jamf Pro | Server URL plus either a username/password or an API client — see [[Connecting to Jamf Pro]] |
+| Jamf Pro | Server URL plus a Jamf Account API integration (client ID and secret, region, Environment or Tenant ID). A Jamf Pro username/password or API client too, only for API Integrations, API Roles and LAPS Settings — see [[Connecting to Jamf Pro]] |
+| Jamf School | Server URL, Network ID and API key — see [[Connecting to Jamf School]] |
 | Microsoft Intune | An Entra app registration — see [[Connecting to Microsoft Intune]] |
 | Iru | Tenant subdomain and API token — see [[Connecting to Iru]] |
+| Fleet | Server URL and an API token — see [[Connecting to Fleet]] |
 
 ## Installing
 
@@ -54,18 +56,30 @@ Deactivate the licence first (**About → Manage License → Deactivate Licence*
 
 The progress bar across the top shows six stages: **MDM → Authenticate → Options → Sections → Generate → Done**. You can go back at any point.
 
-Jamf Pro runs have two more optional screens inside the Sections stage:
+Some platforms have extra screens inside the Sections stage:
 
 | Platform | Screens |
 |---|---|
 | **Jamf Pro** | MDM → Authenticate → Options → Sections → Check Application Versions → Report Extras → Generate → Done |
-| **Microsoft Intune** / **Iru** | MDM → Authenticate → Options → Sections → Generate → Done |
+| **Microsoft Intune** / **Fleet** | MDM → Authenticate → Options → Select Platforms → Sections → Generate → Done |
+| **Jamf School** / **Iru** | MDM → Authenticate → Options → Sections → Generate → Done |
 
 ### 1 · MDM
 
-Pick the platform to report on. Once the trial has ended, only Jamf Pro can be selected without a licence.
+Pick the platform to report on: **Jamf Pro**, **Jamf School**, **Microsoft Intune**, **Iru** or **Fleet**. **Workspace ONE** is shown as **Coming soon** and can't be selected yet. Once the trial has ended, every platform shows **Requires License** and opens the licence window.
 
-![Choose your MDM](images/01-mdm-selection.png)
+<p align="center">
+  <img src="images/01-mdm-selection.png" alt="Choose your MDM (light mode)" width="49%">
+  <img src="images/26-mdm-selection-dark.png" alt="Choose your MDM (dark mode)" width="49%">
+</p>
+
+#### Try a Demo Report
+
+**Try a Demo Report**, under the platforms, makes a sample report for the fictitious *ACME Corporation* with no sign-in and no network. Pick the platform from its menu. The report has a banner at the top saying it's sample data, and is saved as `DemoReport-<Platform>-<timestamp>.html`, for example `DemoReport-JamfPro-…` or `DemoReport-Fleet-…`.
+
+*Changed in 1.1.0:* the demo report used to be Jamf Pro only and only offered once the trial had ended. It's now always available, for every platform.
+
+<img src="images/27-demo-report-menu.png" alt="Try a Demo Report menu" width="560">
 
 ### 2 · Authenticate
 
@@ -77,7 +91,7 @@ Spaces and line breaks pasted around IDs, tokens and URLs are trimmed for you.
 
 ![Jamf Pro authentication](images/02-jamf-auth.png)
 
-For Jamf, the tool also preflights the account's privileges before continuing — see [[Connecting to Jamf Pro]].
+After signing in, every platform checks what the credentials can read and shows what's granted and what's missing. A missing permission doesn't stop you: **Proceed Anyway** continues, and sections that need it show no data. *New in 1.1.0* for Jamf School, Intune, Iru and Fleet. For Jamf Pro, see [[Connecting to Jamf Pro]].
 
 ![Permissions verified](images/05-permissions-verified.png)
 
@@ -95,6 +109,15 @@ Choose the output format, optionally turn on raw-API debug capture, and add a Mi
 
 This step is optional — **Skip** takes the defaults.
 
+#### Intune and Fleet only: Select Platforms
+
+Choose the device platforms the report covers. **Select All** and **Select None** are at the top.
+
+| Platform | Choices | Effect |
+|---|---|---|
+| **Microsoft Intune** | macOS, iOS / iPadOS, Windows, Android, Linux | Only the sections for the chosen platforms are shown. Tenant, Apps and Analysis sections are always available |
+| **Fleet** | macOS, Windows, Linux, iOS / iPadOS, Android, ChromeOS | Hosts, OS versions, policies, labels, reports and profiles are filtered to the chosen platforms. Instance-wide sections aren't affected |
+
 ### 4 · Sections
 
 Every section is opt-in, grouped by area, with select-all and per-group clear controls. The **Customise Report** panel lets you override the report title and footer for this run only, and add a customer logo to the report's top banner.
@@ -104,8 +127,6 @@ Every section is opt-in, grouped by area, with select-all and per-group clear co
 See [[Report Sections]] for the full list per platform.
 
 For Jamf, each part of the **Unused** group (Settings, Computers, Mobile Devices) can only be selected when at least one section from the matching main group is selected.
-
-Once the trial has ended, only the Jamf **Settings** sections can be selected without a licence. The others show **Licensed Only**.
 
 #### Jamf only: Check Application Versions
 
@@ -140,7 +161,7 @@ If anything couldn't be fetched, or a webhook failed, an orange **Some data may 
 
 ![Report complete](images/10-report-complete-jamf.png)
 
-The same screen for Intune and Iru runs — the counts reflect how many sections you selected:
+The same screen for other platforms' runs — the counts reflect how many sections you selected:
 
 <p align="center">
   <img src="images/13-report-complete-intune.png" alt="Intune report complete" width="49%">
@@ -153,11 +174,11 @@ The same screen for Intune and Iru runs — the counts reflect how many sections
 
 | Run | Folder |
 |---|---|
-| **Jamf Pro, Microsoft Intune and Iru** | The save folder set in [[Preferences]] if it exists and is writable, else the Desktop (`~/Desktop`), else `~/Documents/JamfReport` |
+| **All platforms** | The save folder set in [[Preferences]] if it exists and is writable, else the Desktop (`~/Desktop`), else `~/Documents/JamfReport` |
 | **Agents** | The agent's own save folder if set, else `~/Desktop/AgentReports/<Agent Name>` — see [[Automated Reports]] |
 
 > **Changed in 1.0.2:** Reports used to go to a `JamfReport`, `IntuneReport` or `IruReport` folder on the Desktop. With no save folder set, all three platforms now save straight to the Desktop. Reports already in the old folders aren't moved.
 
 A save folder chosen in Preferences keeps working after the app restarts. If you chose it in an earlier version and reports start landing in the default folder, choose it again in [[Preferences]].
 
-Filenames start with the platform and are timestamped, e.g. `JamfReport-20261022_183456.html`, `IntuneReport-…` or `IruReport-…`, so runs never overwrite each other. A PDF or DOCX export has the same name as its report. Reports made before 1.0.2 were named like `iru_report_20260922_183456.html`. That's what makes [[Comparing Reports]] useful. If debug mode is on, the raw API responses go in a `debug-<timestamp>` folder in the app's Application Support folder, not next to the report. See [[Troubleshooting]].
+Filenames start with the platform and are timestamped, e.g. `JamfReport-20261022_183456.html`, `JamfSchoolReport-…`, `IntuneReport-…`, `IruReport-…` or `FleetReport-…`, so runs never overwrite each other. A PDF or DOCX export has the same name as its report. Reports made before 1.0.2 were named like `iru_report_20260922_183456.html`. That's what makes [[Comparing Reports]] useful. If debug mode is on, the raw API responses go in a `debug-<timestamp>` folder in the app's Application Support folder, not next to the report. See [[Troubleshooting]].
